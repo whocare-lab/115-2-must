@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>人工智慧概論與應用｜明新科技大學</title>
+<style>
+  :root { color-scheme: light; --dark:#123632; --ink:#1f3430; --muted:#45645a; --line:#c8d9d1; --green:#005f4c; --tint:#eaf4ee; --paper:#fcfdfc; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#edf3ef; color:var(--ink); font:16px/1.66 "Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif; }
+  header { background:var(--dark); color:white; padding:48px 24px 36px; }
+  .inner, main, footer { width:min(1120px,100% - 48px); margin-inline:auto; }
+  header .inner { width:min(1120px,100%); }
+  h1,h2,h3 { line-height:1.27; text-wrap:balance; }
+  h1 { font-size:clamp(30px,5vw,56px); margin:10px 0; }
+  h2 { color:var(--dark); font-size:clamp(25px,3.6vw,34px); margin:0 0 16px; }
+  h3 { color:var(--dark); font-size:20px; margin:24px 0 8px; }
+  p { margin:8px 0 14px; }
+  header p { margin:0; max-width:72ch; }
+  header .school { color:#c5ec8e; font-weight:700; }
+  header .subtitle { margin-top:15px; color:#e1f2e9; }
+  main { padding:25px 0 35px; }
+  section { background:var(--paper); border:1px solid var(--line); border-radius:15px; margin-bottom:18px; padding:25px 28px; scroll-margin-top:12px; }
+  nav { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 19px; }
+  nav a, .link-button, button { border:1px solid var(--line); border-radius:8px; padding:9px 12px; display:inline-flex; align-items:center; min-height:44px; background:white; color:var(--green); font:inherit; font-weight:700; text-decoration:none; cursor:pointer; }
+  a { color:var(--green); text-underline-offset:3px; }
+  :focus-visible { outline:3px solid #187e63; outline-offset:3px; }
+  dl.spec { display:grid; grid-template-columns:max-content 1fr; margin:15px 0; gap:6px 16px; }
+  dt { font-weight:700; }
+  dd { margin:0; }
+  ol,ul { padding-inline-start:1.65em; }
+  li + li { margin-top:5px; }
+  .callout { border-inline-start:4px solid #2d8b70; background:var(--tint); padding:12px 15px; margin:14px 0; }
+  .callout p { margin:2px 0 8px; }
+  .callout p:last-child { margin:0; }
+  table { width:100%; border-collapse:collapse; margin:12px 0 16px; font-size:.965rem; }
+  caption { text-align:left; font-weight:700; margin-block:5px; }
+  th,td { text-align:left; padding:9px 11px; border-bottom:1px solid var(--line); vertical-align:top; }
+  thead th { background:#e4efe8; color:var(--dark); }
+  tbody th { color:var(--green); }
+  .schedule tbody th { width:55px; min-width:48px; }
+  .schedule td:nth-child(2) { width:175px; }
+  .schedule td:last-child { width:200px; }
+  .schedule p { margin:0 0 4px; }
+  tr.exam { background:#f0f4eb; }
+  .table-scroll { max-width:100%; overflow-x:auto; }
+  .stage { display:block; color:var(--green); font-weight:700; }
+  .foot { margin:13px 0 0; font-size:.92em; color:var(--muted); }
+  .source-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .source-card { border:1px solid var(--line); border-radius:10px; padding:13px 15px; }
+  .source-card h3 { margin:0 0 7px; }
+  .source-card p { min-height:26px; white-space:pre-wrap; }
+  .material-actions { display:flex; flex-wrap:wrap; gap:8px; }
+  details { background:#f4f8f5; padding:10px 14px; border:1px solid var(--line); border-radius:8px; margin-top:12px; }
+  summary { cursor:pointer; font-weight:700; color:var(--green); }
+  .chapter-list { columns:2; column-gap:36px; }
+  .chapter-list li { break-inside:avoid; }
+  footer { border-top:1px solid var(--line); padding:14px 0 28px; font-size:.92rem; }
+  @media(max-width:700px) {
+    .inner,main,footer { width:calc(100% - 24px); }
+    header { padding:32px 18px 28px; }
+    section { padding:18px 14px; }
+    .source-grid { grid-template-columns:1fr; }
+    .chapter-list { columns:1; }
+    .schedule thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+    .schedule, .schedule tbody, .schedule tr, .schedule th, .schedule td { display:block; width:100% !important; }
+    .schedule tr { border:1px solid var(--line); border-radius:9px; margin-bottom:12px; padding:9px 11px; }
+    .schedule th, .schedule td { border:0; padding:3px 0; }
+    .schedule tbody th::before { content:"第 "; }
+    .schedule tbody th::after { content:" 週"; }
+    .schedule td:last-child { margin-top:4px; font-size:.95em; }
+  }
+  @media print {
+    @page { size:A4 portrait; margin:12mm; }
+    body { background:white; font-size:10pt; }
+    header { background:white; color:black; padding:0 0 3mm; }
+    header .school, header .subtitle { color:#111; }
+    h1 { font-size:24pt; }
+    h2 { font-size:17pt; }
+    h3 { font-size:12pt; break-after:avoid; }
+    main,.inner,footer { width:100%; margin:0; padding:0; }
+    nav, .top, .material-actions, .screen-only { display:none; }
+    section { padding:0; margin:0 0 6mm; border:0; }
+    table { font-size:9pt; }
+    tr,.source-card,.callout { break-inside:avoid; }
+    thead { display:table-header-group; }
+    th,td { padding:5px 6px; }
+    details > :not(summary) { display:block!important; }
+    a { color:#222; }
+  }
+</style>
+</head>
+<body id="top">
+<header>
+  <div class="inner">
+    <p class="school">明新科技大學　115 學年度第 2 學期擬案</p>
+    <h1>人工智慧概論與應用</h1>
+    <p class="subtitle">從找資料、核對 AI 回答，到做出一頁可以實際使用的校園指南。</p>
+  </div>
+</header>
+<main>
+  <nav aria-label="課程目錄">
+    <a href="#syllabus">課程大綱</a><a href="#schedule">16 堂課與影片</a>
+    <a href="#assessment">評量與專題</a><a href="#pilot">試播影片與素材</a>
+    <a href="#usage">製作用量</a><a href="#references">參考來源</a>
+  </nav>
+  <section id="syllabus">
+    <h2>一、課程大綱</h2>
+    <dl class="spec">
+      <dt>修課對象</dt><dd>大學部初學者，可跨科系修習。使用瀏覽器與基本檔案操作即可入門。</dd>
+      <dt>課程時數</dt><dd>每週 3 小時，共 18 週 54 小時。其中授課 16 堂 48 小時，期中與期末評量共 6 小時。</dd>
+      <dt>主要工具</dt><dd>Gemini、NotebookLM（新版介面可能顯示 Gemini Notebook）、Google Vids、Google Flow Music、GitHub 與 GitHub Pages。</dd>
+      <dt>上課方式</dt><dd>短講、示範、實機練習、同儕檢查與小組專題。第 9 週期中評量，第 18 週期末評量。</dd>
+    </dl>
+    <p>課程從人工智慧、機器學習和生成式 AI 的基本概念切入。學生先用 Gemini 把生活或學習問題拆成可執行的任務，再用 NotebookLM 整理來源、追查引文，最後以 Google Vids、Google Flow Music 和 GitHub 做出可交付的內容。授課日期、課號、學分與開課系所依明新科大排課確認。<a href="https://www.must.edu.tw/calendar.php">明新科大校園行事曆</a></p>
+    <h3>學習成果</h3>
+    <ol>
+      <li>能用具體例子說明規則式系統、機器學習與生成式 AI 的差異，辨識幻覺、偏誤、個資和素材授權問題。</li>
+      <li>能用 Gemini 把需求寫成可執行提示，保留兩版提示與結果，依清楚的標準修正至少一處輸出。</li>
+      <li>能在 NotebookLM 建立至少三份可內部查閱的來源，完成三條可追溯的主張查核，另列一個待查問題。</li>
+      <li>能完成一支 60–90 秒校園指南影片，包含旁白、字幕與素材來源，並說明背景音樂或靜音的選擇。</li>
+      <li>能用 GitHub 保存版本、撰寫 README、交付一頁網頁，並以實際測試修正一個影響讀者使用的問題。</li>
+    </ol>
+    <div class="callout">
+      <p><strong>貫穿案例　新生校園指南</strong></p>
+      <p>每組挑一個可以在一頁內回答的小問題，例如圖書館討論室怎麼預約、外校來賓如何抵達活動會場，或系上設備怎麼借。從讀者需求開始，最後交付可查來源、有操作步驟的網頁與短片。</p>
+    </div>
+    <h3>參考吳相勳老師的教學方法</h3>
+    <p>參考課程地圖的研究問題、資料整理、查證和展演順序，以及質性編碼教材的「自己做、請 AI 一起做、自己判斷」。學生先寫下個人答案，再比較 AI 建議，最後交出原文位置和改寫理由。期末報告說明中的協作紀錄與研究歷程網頁，改成大學部適用的一列紀錄和一頁校園指南。<a href="https://537sonic.cc/share/cm979-ai-collaborative-research-wu/course-map.html">吳老師課程地圖</a>、<a href="https://537sonic.cc/share/cm979-ai-collaborative-research-wu/weekly/2026-10-17-qualitative-coding.html">課堂示範</a></p>
+    <p>石頭哥工具箱在第 7 週用來觀察一個小工具怎麼交代用途、操作步驟和分享方式，在第 14 週用來分析網站的工具卡與手機導覽。學生用自己的題目和素材實作。<a href="https://whocare-lab.github.io/animation-lab/toolbox/">石頭哥工具箱</a>、<a href="https://github.com/whocare-lab/animation-lab/tree/main/toolbox">公開原始碼</a></p>
+    <a class="top" href="#top">回頁首</a>
+  </section>
+  <section id="schedule">
+    <h2>二、16 堂課與影片規劃</h2>
+    <p>每堂安排三個 60 分鐘時段。第 1 段用 15 分鐘暖身、12 分鐘播片與提問、28 分鐘示範、5 分鐘準備。第 2 段用 10 分鐘休息、45 分鐘跟做或小組實作、5 分鐘存檔。第 3 段用 40 分鐘獨立操作、15 分鐘互查、5 分鐘交件。影片略短於 12 分鐘時，剩餘時間用於操作提問。</p>
+    <div class="table-scroll">
+    <table class="schedule">
+      <thead><tr><th scope="col">週</th><th scope="col">主題／工具</th><th scope="col">三小時教學與實作</th><th scope="col">交件／影片</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">01</th><td><strong>AI 如何回答</strong><br>Gemini 入門</td><td>
+          <p><b>第 1 段</b> 用郵件分類和文案生成例子辨識 AI、機器學習、深度學習及生成式 AI。以預測下一個詞片段簡介 LLM。</p>
+          <p><b>第 2 段</b> 看兩次相同提問是否有不同回答。分辨可核查資訊、推測與過度自信的說法。</p>
+          <p><b>第 3 段</b> 先自行回答校園情境題，再標記一個需要核對的主張和一項不可上傳的資料。</p>
+        </td><td><p><b>交</b> AI 回答辨識單。</p><p><b>片</b> AI 很有把握時，為什麼仍可能答錯？</p></td></tr>
+        <tr><th scope="row">02</th><td><strong>讓提示詞可執行</strong><br>Gemini</td><td>
+          <p><b>第 1 段</b> 示範任務、對象、材料、限制與輸出格式。用同一份公告比較模糊問法和明確問法。</p>
+          <p><b>第 2 段</b> 把公告改成給新生看的三點提醒，指定長度與未知資訊的標示方式。</p>
+          <p><b>第 3 段</b> 交換輸出，用完整、正確、可執行三項標準修一次提示，記錄改善結果。</p>
+        </td><td><p><b>交</b> 兩版提示詞與修訂理由。</p><p><b>片</b> 把一句模糊需求改成可驗收的提示。</p></td></tr>
+        <tr><th scope="row">03</th><td><strong>圖片、表格與偏誤</strong><br>Gemini 多模態</td><td>
+          <p><b>第 1 段</b> 用自製活動海報辨認 AI 從圖片擷取欄位時的錯讀，介紹偏誤與資料去識別。</p>
+          <p><b>第 2 段</b> 把海報轉成日期、地點、對象、報名方式四欄，對照原圖並標示看不清楚的字。</p>
+          <p><b>第 3 段</b> 用第二張海報獨立重做，記錄至少一處修正或一項解讀限制。</p>
+        </td><td><p><b>交</b> 四欄資料表與修正紀錄。</p><p><b>片</b> 讀一張活動海報，核對 AI 抄進表格的內容。</p></td></tr>
+        <tr><th scope="row">04</th><td><strong>建立來源筆記本</strong><br>NotebookLM</td><td>
+          <p><b>第 1 段</b> 示範來源匯入、標題命名與來源選取。辨認原始公告、轉述和過期資訊。</p>
+          <p><b>第 2 段</b> 匯入教師給的短文、網頁或 PDF，為每份資料補上來源類型、日期及用途。</p>
+          <p><b>第 3 段</b> 為自己的題目建立筆記本，寫一個可由已匯入資料回答的問題與一個尚待查證的問題。</p>
+        </td><td><p><b>交</b> 至少三份來源的清單與兩個問題。</p><p><b>片</b> 建立第一本筆記本，加入與選取來源。</p></td></tr>
+        <tr><th scope="row">05</th><td><strong>引文與原文查核</strong><br>NotebookLM</td><td>
+          <p><b>第 1 段</b> 先個人判斷自習區能否入場，觀察兩種勾選來源的回答有何差異。</p>
+          <p><b>第 2 段</b> 點引用回原文，核對日期、地點和條件。辨識一般規則、當日例外及資料不足。</p>
+          <p><b>第 3 段</b> 完成 17:15 入場題與討論室題，交換查核紀錄並重走對方的證據路徑。</p>
+        </td><td><p><b>交</b> 兩次結果、一列查核與一筆協作判斷。</p><p><b>片</b> <a href="#pilot">NotebookLM 引文查核｜11:00 石頭哥配音版</a></p></td></tr>
+        <tr><th scope="row">06</th><td><strong>從來源到可讀摘要</strong><br>NotebookLM</td><td>
+          <p><b>第 1 段</b> 比較兩份寫法不同的公告，辨認哪些內容可合併、哪些應區分適用對象。</p>
+          <p><b>第 2 段</b> 生成三題 FAQ 或一張比較表，逐題補上連回原文的證據。</p>
+          <p><b>第 3 段</b> 手動修正三個重點句，為資訊缺口寫下下一步。可用 Studio 功能輔助構思。</p>
+        </td><td><p><b>交</b> 三條可追溯的重點與一項待查。</p><p><b>片</b> 如何把兩份來源寫成三題可信的 FAQ？</p></td></tr>
+        <tr><th scope="row">07</th><td><strong>把證據改寫成可用指南</strong><br>Gemini＋NotebookLM＋石頭哥工具箱</td><td>
+          <p><b>第 1 段</b> 觀察工具箱的分類、用途和操作提示。界定讀者打開指南要完成的一件事。</p>
+          <p><b>第 2 段</b> 用 NotebookLM 定位資料，將已核對的事實交給 Gemini 改寫為三步驟，逐句對回來源。</p>
+          <p><b>第 3 段</b> 用讀者角色試走同學的指南，修正一個容易誤解的步驟。</p>
+        </td><td><p><b>交</b> 指南草稿、來源及一筆 AI 取捨。</p><p><b>片</b> 從來源清單到一頁三步驟指南。</p></td></tr>
+        <tr><th scope="row">08</th><td><strong>選題與期中演練</strong><br>Gemini＋NotebookLM</td><td>
+          <p><b>第 1 段</b> 比較過大的題目與可測試的小題目，示範用原文向同學解釋自己的判斷。</p>
+          <p><b>第 2 段</b> 組成 2–4 人小組，提出目標讀者、要解決的問題、來源與預計交付物。</p>
+          <p><b>第 3 段</b> 個人做一輪限時查證，互換作業檢查原文位置、判斷理由與 AI 揭露。</p>
+        </td><td><p><b>交</b> 一頁專題提案與個人演練單。</p><p><b>片</b> 如何縮小專題題目，讓讀者真的用得到？</p></td></tr>
+        <tr class="exam"><th scope="row">09</th><td><strong>期中評量</strong></td><td>個人限時操作。詳見評量方式。</td><td>期中交件，無週教學影片。</td></tr>
+        <tr><th scope="row">10</th><td><strong>寫腳本與做分鏡</strong><br>Gemini＋Google Vids</td><td>
+          <p><b>第 1 段</b> 拆解一支短片的問題、示範和行動收尾。示範 Vids 場景、時間軸與腳本區。</p>
+          <p><b>第 2 段</b> 將已核對的指南轉成 60–90 秒片稿，為每幕寫畫面、旁白、秒數與素材來源。</p>
+          <p><b>第 3 段</b> 同學試讀，刪修冗長鏡頭並確認說法能對回原文。完成可剪輯的分鏡。</p>
+        </td><td><p><b>交</b> 4–6 幕分鏡與旁白稿。</p><p><b>片</b> 用五個場景拍出一支操作指南。</p></td></tr>
+        <tr><th scope="row">11</th><td><strong>錄製、字幕與剪輯</strong><br>Google Vids</td><td>
+          <p><b>第 1 段</b> 示範螢幕錄影、旁白、場景裁切與字幕。用示範帳號避免錄到私人通知。</p>
+          <p><b>第 2 段</b> 錄 30–45 秒操作片段，加入旁白和字幕，剪掉等待及操作失誤。</p>
+          <p><b>第 3 段</b> 輸出可播放版本，逐字校對日期、人名或地點，讓同學用靜音播放檢查字幕。</p>
+        </td><td><p><b>交</b> 30–45 秒粗剪和字幕校對。</p><p><b>片</b> 錄下一個操作步驟，再把字幕補準。</p></td></tr>
+        <tr><th scope="row">12</th><td><strong>配樂設計與聲音混合</strong><br>Google Flow Music＋Google Vids</td><td>
+          <p><b>第 1 段</b> 示範原創配樂提示，用用途、情緒、速度、音色和無人聲需求設定方向。</p>
+          <p><b>第 2 段</b> 用教師示範素材或各組可用額度選段，取約 10–20 秒、對齊剪接並設定淡入淡出。</p>
+          <p><b>第 3 段</b> 比較有配樂和純旁白版本，邊聽邊記錄語音清晰度與採用理由。登錄生成來源與使用條件。</p>
+        </td><td><p><b>交</b> 一則原創音樂提示、片段比較與選用紀錄。</p><p><b>片</b> 用 Flow Music 設計一段不蓋住旁白的配樂。</p></td></tr>
+        <tr><th scope="row">13</th><td><strong>專案與版本紀錄</strong><br>GitHub</td><td>
+          <p><b>第 1 段</b> 用瀏覽器示範 repository、README 和 commit，說明私有與公開權限。</p>
+          <p><b>第 2 段</b> 在私有練習 repo 建 README，記錄用途、操作與資料出處，提交一次說明明確的變更。</p>
+          <p><b>第 3 段</b> 讀取前後版本差異，找出一處能改善讀者理解的改動。</p>
+        </td><td><p><b>交</b> README 與一筆可追溯的 commit。</p><p><b>片</b> 第一個 repo、README 和 commit。</p></td></tr>
+        <tr><th scope="row">14</th><td><strong>把一頁 HTML 交到讀者手上</strong><br>GitHub Pages</td><td>
+          <p><b>第 1 段</b> 拆解工具箱頁面的導覽、工具卡和分享連結。理解 repo 與 Pages 入口之間的關係。</p>
+          <p><b>第 2 段</b> 用課堂模板改出自己的 index.html。教師示範 Settings → Pages 的分支發布。</p>
+          <p><b>第 3 段</b> 用手機和桌機檢查內文、圖片相對路徑與來源連結。提交公開範例網址，或離線 HTML 與測試畫面。</p>
+        </td><td><p><b>交</b> 一頁網頁與跨裝置測試紀錄。</p><p><b>片</b> 把 index.html 放上 GitHub Pages，測試連結。</p></td></tr>
+        <tr><th scope="row">15</th><td><strong>分支、同儕審閱與合併</strong><br>GitHub＋Google Vids</td><td>
+          <p><b>第 1 段</b> 示範 branch 與 pull request，如何用前後差異說明修訂。</p>
+          <p><b>第 2 段</b> 在分支加入已處理權限的影片入口、資料出處或協作說明，請一位同學審閱。</p>
+          <p><b>第 3 段</b> 回覆意見、修正、合併並再測一次。每人保留自己的變更紀錄。</p>
+        </td><td><p><b>交</b> 一筆有同儕回饋的 PR 與修正證據。</p><p><b>片</b> 如何用 pull request 請同學看你的改動？</p></td></tr>
+        <tr><th scope="row">16</th><td><strong>找人試用並修正</strong><br>整合實作</td><td>
+          <p><b>第 1 段</b> 示範用一個小任務觀察使用者，檢查他能否在頁面找到第一步與資料來源。</p>
+          <p><b>第 2 段</b> 跨組交換測試手機可讀性、影片播放、字幕、連結和來源定位。</p>
+          <p><b>第 3 段</b> 依測試修正至少一項問題，原樣記錄未解決事項和目前做法。</p>
+        </td><td><p><b>交</b> 測試結果及一項修正前後對照。</p><p><b>片</b> 讓沒看過作品的人試走三步驟。</p></td></tr>
+        <tr><th scope="row">17</th><td><strong>交付與期末彩排</strong><br>整合實作</td><td>
+          <p><b>第 1 段</b> 示範一分鐘說明問題、證據修正與作品價值。檢查字幕、來源、公開內容與備份。</p>
+          <p><b>第 2 段</b> 組內互查網頁、影片、README、查核表與協作紀錄，試用未登入的瀏覽器開啟分享入口。</p>
+          <p><b>第 3 段</b> 模擬發表與問答。每人準備一項自己修正過的判斷及其原文位置。</p>
+        </td><td><p><b>交</b> 期末候選版與個人貢獻摘要。</p><p><b>片</b> 發表前五分鐘，查作品、證據與分享權限。</p></td></tr>
+        <tr class="exam"><th scope="row">18</th><td><strong>期末評量</strong></td><td>專題發表、實際操作與個人說明。詳見評量方式。</td><td>期末交件，無週教學影片。</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="foot">影片以 10–12 分鐘為目標，每集教一個關鍵操作，包含範例、錯誤辨識和一題跟做練習。第 5 週已完成試播，其他 15 週列出製作主題。</p>
+    <a class="top" href="#top">回頁首</a>
+  </section>
+  <section id="assessment">
+    <h2>評量與期末專題</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">評量</th><th scope="col">比重</th><th scope="col">判分依據</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">個人平時練習</th><td>30%</td><td>選第 2、3、5、6、11、13 週各一件，每件 5 分。完成指定任務 2 分、提供可核對的結果 2 分、說明一項改進 1 分。</td></tr>
+        <tr><th scope="row">期中個人實作</th><td>25%</td><td>未見過的短來源包。個人初判 5 分、主張與引文核對 10 分、Gemini 改寫 5 分、修正理由與使用揭露 5 分。</td></tr>
+        <tr><th scope="row">期末小組作品</th><td>30%</td><td>讀者能照頁面完成任務 8 分、資料與查核 8 分、影片及字幕 6 分、版本和說明 4 分、素材使用與揭露 4 分。</td></tr>
+        <tr><th scope="row">期末個人說明</th><td>15%</td><td>現場找到一項原文證據並解釋判斷 6 分、展示個人具體修訂 5 分、回答一項限制或改進方向 4 分。</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><strong>期中 180 分鐘</strong>　說明及獨立初判 20、NotebookLM 來源查核 55、休息 10、Gemini 改寫與證據紀錄 75、複核及繳交 20 分鐘。</p>
+    <p><strong>期末 180 分鐘</strong>　準備 20、各組展示及個人抽問 100、休息 10、個人書面回應與操作補驗 35、確認繳交 15 分鐘。每組展示含提問約 5 分鐘。組數超過 20 時可採兩站輪替展示。</p>
+    <h3>期末交件清單</h3>
+    <ul>
+      <li>一頁指南與 README。指南要交代適用對象、三個操作步驟、更新日期和來源連結，提供 GitHub Pages 網址或可離線運作的 HTML。</li>
+      <li>一支 60–90 秒有字幕的影片，以可播放連結或 MP4 交付。附上配樂來源與使用條件，或說明決定不配樂的理由。</li>
+      <li>一份查核及協作紀錄。至少三份來源、三條已核對的重點主張和一項待查資訊，並記錄至少兩個 AI 建議與人為取捨的理由。</li>
+      <li>一份個人貢獻紀錄，附自有 commit、PR 或課堂核可的修訂證據，以及可重做的測試或修正說明。</li>
+    </ul>
+    <h3>帳號、資料與課堂備案</h3>
+    <p>開課前用教師和學生實際帳號測試 Gemini、NotebookLM、Vids、Flow Music 及 GitHub Pages。遇到 Workspace 管理設定或帳號限制時，可用教師示範素材搭配同一份練習單，學生以可播放影片或離線 HTML 繳交。Flow Music 以教師示範生成與選段為基本安排，學生可用同一批素材評估音樂用途，付費生成次數不列入評分。<a href="https://support.google.com/flow/answer/17083868">Flow Music 使用條件</a>、<a href="https://support.google.com/flow/answer/17083870">Flow Music 額度與方案</a>、<a href="https://docs.github.com/en/pages/getting-started-with-github-pages">GitHub Pages 使用條件</a></p>
+    <p>練習限定教師提供、自製或確認可用的資料。上傳前移除姓名、學號、登入憑證與私人資訊。公開 Pages 僅放確認可公開的素材與連結，原始資料交到課程指定的受限位置。使用 AI 時保留工具、用途、輸出摘要、採納或修正理由。</p>
+    <a class="top" href="#top">回頁首</a>
+  </section>
+  <section id="pilot">
+    <h2>三、第 5 週試播與課堂素材</h2>
+    <p><strong>NotebookLM 引文查核，11:00。</strong> 這個版本使用石頭哥在 Gemini AI Studio 的既有自訂聲音，旁白去迴音後重新對齊繁體中文字幕，並保留作答時間。畫面使用教學示意，公告為虛構素材。使用桌面版服務時，可參照官方的加入來源與點引文操作。<a href="https://support.google.com/gemininotebook/answer/16215270">加入來源</a>、<a href="https://support.google.com/gemininotebook/answer/16179559">點回引文</a></p>
+    <p class="material-actions"><a class="link-button" href="./notebooklm-pilot.mp4">播放試播影片</a><a class="link-button" href="https://notebooklm.google.com/">開啟 NotebookLM</a></p>
+    <details>
+      <summary>影片段落</summary>
+      <ul class="chapter-list">
+        <li>00:00　練習情境</li>
+        <li>00:50　把問題問到可以查證</li>
+        <li>01:39　加入兩份來源</li>
+        <li>02:31　讀原文與例外</li>
+        <li>03:21　只選 A 提問</li>
+        <li>04:14　同時選 A、B 再問</li>
+        <li>05:06　點引用回原文</li>
+        <li>06:04　檢查引用是否支持結論</li>
+        <li>06:56　處理資料不足</li>
+        <li>07:47　寫查核紀錄</li>
+        <li>08:43　獨立練習</li>
+        <li>10:02　核對答案與交件</li>
+      </ul>
+    </details>
+    <h3>兩份練習來源</h3>
+    <div class="source-grid">
+      <article class="source-card">
+        <h3>來源 A　平日開放公告</h3>
+        <p id="doc-a">平日開放公告｜2027/03/01
+
+第 1 段　適用地點為示範校園圖書館自習區。
+
+第 2 段　自習區週一至週五 09:00–20:00。遇臨時異動，依當日適用的調整公告辦理。</p>
+        <div class="material-actions"><button data-source="doc-a" data-name="A_平日開放公告.txt">下載來源 A</button></div>
+      </article>
+      <article class="source-card">
+        <h3>來源 B　盤點臨時調整</h3>
+        <p id="doc-b">盤點臨時調整｜2027/03/08
+
+第 1 段　圖書館於 2027/03/10（三）進行盤點，以下入場調整僅適用當日自習區。
+
+第 2 段　3/10 自習區 17:00 停止入場，17:30 清場。館內討論室另循各室公告。</p>
+        <div class="material-actions"><button data-source="doc-b" data-name="B_盤點臨時調整.txt">下載來源 B</button></div>
+      </article>
+    </div>
+    <h3>跟做與交件</h3>
+    <ol>
+      <li>先自己寫下「3/10 18:30 可以進入自習區嗎」的猜測與待查事項。建立筆記本，把 A 與 B 加入為兩份獨立來源。</li>
+      <li>第一次只勾選 A，第二次勾選 A、B。兩次各貼一次下面的提示，保存回覆摘要與引用位置。</li>
+      <li>點第二次回覆的引用，核對日期、地點以及停止入場的時間。再追問館內討論室能否在 18:30 使用，寫下目前資料能說到哪裡。</li>
+      <li>完成 17:15 入場練習，交兩次回覆、一列查核紀錄及一筆 AI 取捨。查核欄位用「主張｜來源與段落｜原文｜採納或修正｜決定與理由」。</li>
+    </ol>
+    <div class="callout"><p><strong>可貼到筆記本的提示</strong></p><p>根據目前勾選的來源，判斷 2027/03/10（三）18:30 是否可以進入自習區。請列出結論、適用日期、支持結論的原文短句與引用。如果資料未能確認當天的安排，請說明缺少哪項資料。</p></div>
+    <details><summary>作答後對照</summary><p>18:30 與 17:15 都晚於 17:00 停止入場時間，因此無法新入場。17:30 是清場時間。討論室時間須另找各室公告，現有資料不足以下結論。兩份來源都有條件，讀到 A 的當日異動條款時就可先寫「尚未確認」。</p></details>
+    <a class="top" href="#top">回頁首</a>
+  </section>
+  <section id="usage">
+    <h2>初版試播製作用量</h2>
+    <p>初版用 Codex 撰寫腳本、設計教學畫面與編寫製作程式，使用本機國語語音合成及 FFmpeg 輸出。量測從編寫試播腳本前，到試播片輸出並完成主要檢查，包含工具回傳與上下文。課綱撰寫在量測區間之後。</p>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">項目</th><th scope="col">試播實測</th><th scope="col">怎麼讀</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">片長與檔案</th><td>11:00.1／12.55 MB</td><td>1280 × 720、H.264／AAC，有旁白與畫面字幕。</td></tr>
+        <tr><th scope="row">Codex 輸出</th><td>8,755 tokens</td><td>包含腳本、畫面製作程式、檢查與其他模型輸出。</td></tr>
+        <tr><th scope="row">Codex 輸入</th><td>978,995 tokens</td><td>其中 965,252 為快取輸入，13,743 為未快取輸入。工作階段在多次模型呼叫中重讀上下文。</td></tr>
+        <tr><th scope="row">Codex 帳號週額度</th><td>畫面顯示 5% → 5%</td><td>這是課程工作開始與試播完成時的帳號整體讀值，精度不足以換算本片扣款或百分比。</td></tr>
+        <tr><th scope="row">Google 生成額度</th><td>初版未呼叫</td><td>影片以本機輸出。Google Vids 或 Flow Music 若用於後續製作，可分別記錄實際生成次數及前後額度。Gemini API 另可讀取 token 使用資料。<a href="https://ai.google.dev/gemini-api/docs/tokens">Gemini API token 說明</a></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>若後續 15 集都和試播片使用相同的 Codex 輸出量，按單集直接相乘約為 131,325 個輸出 tokens。第一集包含建立版型及製作程式，後續可共用，實際用量需看各集改稿、錄製和重做的次數。上面的外推只用來抓規模。</p>
+    <p>石頭哥配音版使用專案既有的 Gemini 自訂聲音，共配音 36 段。此版的 Gemini 用量未納入初版的 Codex 量測。</p>
+    <a class="top" href="#top">回頁首</a>
+  </section>
+  <section id="references">
+    <h2>參考與備課入口</h2>
+    <ul>
+      <li><a href="https://537sonic.cc/share/cm979-ai-collaborative-research-wu/index.html">吳相勳老師｜AI 協作研究課程入口</a>、<a href="https://537sonic.cc/share/cm979-ai-collaborative-research-wu/course-map.html">每週課程地圖</a>、<a href="https://moeproject.fju.edu.tw/result-article.php?id=10468">輔大研習紀錄｜以學生判斷為核心的 AI 教學</a></li>
+      <li><a href="https://gemini.google.com/">Gemini 入口</a>、<a href="https://workspace.google.com/products/gemini-notebook/">Google｜Gemini Notebook（原 NotebookLM）</a></li>
+      <li><a href="https://docs.google.com/videos/">Google Vids 入口</a>、<a href="https://support.google.com/docs/answer/14956207">Google Vids 錄製與旁白</a>、<a href="https://www.flowmusic.app/">Google Flow Music 入口</a>、<a href="https://support.google.com/flow/answer/17083868">Flow Music 官方入門</a></li>
+      <li><a href="https://docs.github.com/en/get-started/using-github/hello-world">GitHub Hello World</a>、<a href="https://docs.github.com/en/pages/quickstart">GitHub Pages 快速入門</a>、<a href="https://whocare-lab.github.io/animation-lab/toolbox/">石頭哥工具箱</a></li>
+    </ul>
+    <a class="top" href="#top">回頁首</a>
+  </section>
+</main>
+<footer>明新科技大學　人工智慧概論與應用　課程規劃草案</footer>
+<script>
+  for (const button of document.querySelectorAll('button[data-source]')) {
+    button.addEventListener('click', () => {
+      const source = document.getElementById(button.dataset.source).textContent.trim();
+      const link = document.createElement('a');
+      const objectURL = URL.createObjectURL(new Blob([source + '\n'], {type:'text/plain;charset=utf-8'}));
+      link.href = objectURL;
+      link.download = button.dataset.name;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(objectURL), 1000);
+    });
+  }
+</script>
+</body>
+</html>
