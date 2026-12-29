@@ -1,1 +1,565 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width, initial-scale=1"><title>學生實作手冊｜明新科技大學</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:auto;max-width:64rem;padding:clamp(1rem,5vw,4rem);font:1.05rem/1.75 system-ui,sans-serif;color:#18302d;background:#faf9f4}a{color:#006456;text-underline-offset:.2em}h1{font-size:clamp(2rem,5vw,3.5rem);margin:.2em 0}h2{border-top:3px solid #297164;padding-top:1em;margin-top:2em}h3{margin:.3em 0}article{border-bottom:1px solid #c7d1cb;padding:1rem 0}p{margin:.25em 0}nav{display:flex;flex-wrap:wrap;gap:.6em 1.5em;margin:1em 0}small{color:#465c53}aside{background:#e8f1eb;padding:1em;margin:1em 0}li{margin:.65em 0}@media print{nav,button{display:none}section{break-before:page}}</style><body id="top"><header><a href="../">← 課程首頁</a><h1>學生實作手冊</h1><p>第一次上課先<a href="materials.zip" download>下載課堂素材包（ZIP）</a>，解壓縮，打開「作業單.txt」，另存一份寫上週次。A、B 是練習公告，C 留到第 16 週再開。</p><p>每週先看老師投影完成一次，再照三步跟做，最後換題交件。所有公告日期都是模擬題目。第 9、18 週是評量，請見<a href="../#assessment">評量方式</a>。</p></header><aside><b>先看你的帳號能開哪些工具</b><p>以個人 Google 帳號開 Gemini、NotebookLM，用素材包的短資料完成基本題。Google One 有不同方案，AI 權益依方案、年齡、地區及帳號而異；學校帳號由校方管理。Vids 或音樂生成未開放時，依當週替代步驟交件。課堂免填 API 金鑰，也不用啟用雲端計費。<a href="https://one.google.com/intl/zh-TW_tw/about/google-ai-plans/">台灣 Google AI 方案</a></p></aside><nav aria-label="週次"><a href="https://www.todo168.org/115-2_must/">學習儀表板</a><a href="#w01">第 1 週</a><a href="#w02">第 2 週</a><a href="#w03">第 3 週</a><a href="#w04">第 4 週</a><a href="#w05">第 5 週</a><a href="#w06">第 6 週</a><a href="#w07">第 7 週</a><a href="#w08">第 8 週</a><a href="#w10">第 10 週</a><a href="#w11">第 11 週</a><a href="#w12">第 12 週</a><a href="#w13">第 13 週</a><a href="#w14">第 14 週</a><a href="#w15">第 15 週</a><a href="#w16">第 16 週</a><a href="#w17">第 17 週</a></nav><main><section id="w01"><small>第 1 週</small><h2>一句 AI 回答能相信多少？</h2><p><a href="https://gemini.google.com/">Gemini</a></p><ol><li>開啟素材包 A、B，在作業單寫下 3/10 17:15 是否能新入場。</li><li>把 A 貼到 Gemini，輸入「只依這份公告回答：3/10 17:15 可以進入自習區嗎？缺資料請說明。」再貼 B 重問。</li><li>圈出第二次答案中的截止時間，在 B 找到同一行。</li></ol><aside><b>完成範例</b><p>B 第 2 段寫 17:00 停止入場，所以 17:15 不能新入場。</p></aside><p><b>自己做一次與交件　</b>把提問換成「討論室呢？」交初判、待查說法與一項不可上傳的資訊。</p><p><b>卡住時　</b>若兩次得到相同答案，分別記下模型當時能看到哪份資料。</p><nav><a href="../#week-01">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w02"><small>第 2 週</small><h2>讓 Gemini 照指定欄位回答</h2><p><a href="https://gemini.google.com/">Gemini</a> · <a href="https://github.com/google-gemini/cookbook/blob/main/examples/prompting/README.md">Google 官方 Gemini Cookbook</a></p><ol><li>先貼 B 和「幫我整理」，將第一版存進作業單。</li><li>另開對話，貼 B 和「給第一次來的新生。列出日期｜地點｜停止入場｜清場；每欄只填公告原文，沒有就寫待查。」</li><li>對照兩次結果，逐欄核實時間。這是 Cookbook 的資料擷取方法，直接用聊天視窗操作。</li></ol><aside><b>完成範例</b><p>3/10｜自習區｜17:00｜17:30。兩個時間各回答不同的問題。</p></aside><p><b>自己做一次與交件　</b>把對象改成協助帶隊的學長姐。交兩版提示及一項修改理由。</p><p><b>卡住時　</b>若時間被合在一起，在提示加一列示例「停止入場 ≠ 清場」，再執行一次。</p><nav><a href="../#week-02">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w03"><small>第 3 週</small><h2>把活動海報變成可核對的表格</h2><p><a href="https://gemini.google.com/">Gemini</a> · <a href="https://github.com/google-gemini/cookbook/blob/main/examples/prompting/README.md">Google 官方 Gemini Cookbook</a></p><ol><li>打開素材包 poster.html，用系統截圖只截第一張海報。</li><li>將截圖附到 Gemini，輸入「依原圖列出日期、地點、對象、報名方式；圖上沒寫就填未載明。」</li><li>在原圖逐欄指給同桌看。第二張改為自己操作，再比對兩次結果。</li></ol><aside><b>完成範例</b><p>第一張：3/12｜活動中心 201｜大一新生｜未載明。</p></aside><p><b>自己做一次與交件　</b>交第二張的四欄資料及一項修正或資訊限制。</p><p><b>卡住時　</b>無法上傳時，把圖上的文字抄到同一張四欄表，標記採用人工辨讀。</p><nav><a href="../#week-03">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w04"><small>第 4 週</small><h2>建立第一本來源筆記本</h2><p><a href="https://notebooklm.google.com/">NotebookLM</a></p><ol><li>在 NotebookLM 選建立筆記本，命名為「新生指南」，從新增來源上傳 A.txt、B.txt。</li><li>在校方官網用「圖書館 開放時間」搜尋，開原公告，記錄發布單位、網址、日期與搜尋詞；再將網址加為第三份來源。</li><li>從來源清單逐一打開三份資料；為自找公告寫一句為什麼選它。模擬公告與真實校規分開標示。</li></ol><aside><b>完成範例</b><p>可答：B 的停止入場時間；待查：B 所說的討論室確切時間。</p></aside><p><b>自己做一次與交件　</b>交來源清單及兩個問題，讓同桌依紀錄重找第三份。</p><p><b>卡住時　</b>網頁匯入失敗，改用公開公告的標題、網址及一小段可用文字，註明擷取日期。</p><nav><a href="../#week-04">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w05"><small>第 5 週</small><h2>點回原文檢查引文</h2><p><a href="https://notebooklm.google.com/">NotebookLM</a></p><ol><li>打開上週的筆記本，只勾 A，問「3/10 17:15 能新入場嗎？」保存回答。</li><li>同時勾 A、B 重問，點回答旁的引用，在原文定位日期、地點及截止時間。</li><li>再問討論室是否開放。對照 B 的最後一句，將沒有證據的答案寫成待查。</li></ol><aside><b>完成範例</b><p>主張：不能新入場｜B 第 2 段｜17:00 停止入場｜採納｜題目晚了 15 分鐘。</p></aside><p><b>自己做一次與交件　</b>交兩次回覆、一列查核及一筆自己對 AI 的取捨。</p><p><b>卡住時　</b>若沒有引用，打開來源 B 手動寫段落；標註這次是人工定位。</p><nav><a href="../#week-05">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w06"><small>第 6 週</small><h2>把來源整理成三題 FAQ</h2><p><a href="https://notebooklm.google.com/">NotebookLM</a></p><ol><li>勾選 A、B，先自己寫下「平常幾點開」「當天幾點停入」「能不能問出討論室時間」。</li><li>輸入「請依來源回答三題，每題寫適用日期、地點和段落；沒有答案就列待查。」</li><li>逐題點引用。把第三題移到待查，再補一題有答案的問題「何時清場」。</li></ol><aside><b>完成範例</b><p>一般開放 09:00–20:00（A 第 2 段）；3/10 停入 17:00、清場 17:30（B 第 2 段）。</p></aside><p><b>自己做一次與交件　</b>交三條有出處的重點及一項待查，留給第 7 週。</p><p><b>卡住時　</b>若回答將例外寫成每天，手動在句首補 3/10，並附 B 第 1 段。</p><nav><a href="../#week-06">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w07"><small>第 7 週</small><h2>用流程圖找出指南漏掉的判斷</h2><p><a href="https://gemini.google.com/">Gemini</a> · <a href="https://mermaid.live/">Mermaid 流程圖編輯器</a> · <a href="https://github.com/mermaid-js/mermaid-live-editor">Mermaid 原始專案</a></p><ol><li>打開 Mermaid 編輯器，將素材包 guide.mmd 的內容貼進 Code 區。右側應出現日期、地點和時間的判斷圖。</li><li>貼 A、B 到 Gemini，請它「把流程圖改寫成三步，保留日期、地點、未知情況」。逐句與圖對照。</li><li>同桌用「3/10、自習區、17:15」走一次，再換成討論室，應抵達不同結果。</li></ol><aside><b>完成範例</b><p>自習區 → 3/10 → 17:15 已過截止時間。討論室 → 查各室公告。</p></aside><p><b>自己做一次與交件　</b>交三步指南、來源與一筆你修正的 AI 建議。</p><p><b>卡住時　</b>畫面出錯時，從第一行 flowchart TD 重新貼上純文字，移除聊天回答的反引號。</p><nav><a href="../#week-07">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w08"><small>第 8 週</small><h2>把專題縮到同學做得完</h2><p><a href="https://gemini.google.com/">Gemini</a> · <a href="https://notebooklm.google.com/">NotebookLM</a></p><ol><li>用作業單寫「誰、何時、要完成什麼」，例如第一次來校的讀者要判斷今天能否進館。</li><li>請 Gemini「找出這個題目中還含糊的一個條件」，用 NotebookLM 找該條件的原句。</li><li>同桌只看提案，試說出完成任務的可觀察結果。</li></ol><aside><b>完成範例</b><p>「介紹圖書館」過大；「依公告判斷指定時間能否進入自習區」可用一題驗收。</p></aside><p><b>自己做一次與交件　</b>交一頁提案及個人查核。期中另用未見過的資料。</p><p><b>卡住時　</b>找不到判斷依據，就縮小範圍或把缺口列成待查。</p><nav><a href="../#week-08">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w10"><small>第 10 週</small><h2>從一句旁白畫出影片分鏡</h2><p><a href="https://excalidraw.com/">Excalidraw 分鏡白板</a> · <a href="https://github.com/excalidraw/excalidraw">Excalidraw 原始專案</a> · <a href="https://gemini.google.com/">Gemini</a> · <a href="https://docs.google.com/videos/">Google Vids</a></p><ol><li>開 Excalidraw，選矩形畫四格，用文字工具標「問題、打開來源、指出時間、給出答案」。</li><li>請 Gemini「每格寫一句新手能跟做的旁白」，將四句放進對應格子；每格另註秒數。</li><li>從白板匯出 PNG 或截圖留存。開 Vids 新建空白影片，依四格順序建立場景。</li></ol><aside><b>完成範例</b><p>第三幕 15 秒：畫面放大 B 第 2 段，旁白說「找到停止入場，再看清場，兩個時間用途不同」。</p></aside><p><b>自己做一次與交件　</b>交 4–6 幕分鏡，逐幕附秒數和素材來源，總長 60–90 秒。</p><p><b>卡住時　</b>沒有 Vids 權限就用四頁 Google 簡報排場景，沿用同一張分鏡。</p><nav><a href="../#week-10">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w11"><small>第 11 週</small><h2>錄一段能靜音看懂的示範</h2><p><a href="https://docs.google.com/videos/">Google Vids</a></p><ol><li>開上週的分鏡，只取中間兩幕；把 B 的時間句放大到手機也看得清。</li><li>在 Vids 錄螢幕與旁白，或上傳自己的螢幕錄影片段；裁掉等待畫面，加入字幕文字。</li><li>匯出或播放粗剪，關聲音，請同桌抄出兩個時間與用途。</li></ol><aside><b>完成範例</b><p>字幕「17:00 停止入場／17:30 清場」；抄對兩個時間且用途吻合才通過。</p></aside><p><b>自己做一次與交件　</b>交 30–45 秒粗剪及一筆字幕校對。</p><p><b>卡住時　</b>錄音失敗先以裝置內建錄影工具錄畫面，再用文字字幕完成靜音版。</p><nav><a href="../#week-11">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w12"><small>第 12 週</small><h2>聽清楚比音量大更重要</h2><p><a href="https://docs.google.com/videos/">Google Vids</a> · <a href="https://www.flowmusic.app/">Google Flow Music</a></p><ol><li>複製同一段旁白，做成 A 純旁白、B 旁白加音樂兩版。</li><li>若帳號可用音樂功能，輸入「校園操作示範用，平穩、無人聲、節奏簡單」，取 10–20 秒；或使用自己錄製的原創簡單節奏。</li><li>用同一裝置和音量播放兩版，請同桌分別寫下聽到的截止時間。</li></ol><aside><b>完成範例</b><p>若 B 讓人漏聽「停止入場」，降低音樂後重測，仍聽不清就選 A。</p></aside><p><b>自己做一次與交件　</b>交提示、兩版比較、來源及採用理由。</p><p><b>卡住時　</b>無生成額度可用自錄版本比較並標記來源；成果可採純旁白。</p><nav><a href="../#week-12">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w13"><small>第 13 週</small><h2>把作品和修改說明存到 GitHub</h2><p><a href="https://github.com/">GitHub</a> · <a href="https://github.com/skills/introduction-to-github">GitHub 官方入門練習</a></p><ol><li>登入 GitHub，建立 Private 儲存庫，命名 campus-guide，勾選加入 README。</li><li>開 README，按編輯，把素材包 README-template.md 的文字貼上並補用途與來源。</li><li>按 Commit changes，輸入「加入指南用途與公告來源」，存檔後開 History 看前後版本。</li></ol><aside><b>完成範例</b><p>README 有讀者、操作、來源；版本紀錄可看到剛輸入的修改說明。</p></aside><p><b>自己做一次與交件　</b>交 README 和自己的一筆版本紀錄。</p><p><b>卡住時　</b>找不到編輯鍵，先確認在自己的儲存庫；權限未開時先保存兩份本機版本與差異。</p><nav><a href="../#week-13">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w14"><small>第 14 週</small><h2>把指南變成可以打開的一頁</h2><p><a href="https://github.com/">GitHub</a></p><ol><li>從素材包複製 starter.html，改名 index.html；用文字編輯器將方括號提示換成指南內容。</li><li>存檔後用瀏覽器開啟。若使用核可的 Pages 空間，將 index.html 和可公開的來源檔放在同一目錄，再取得發布網址。</li><li>手機與桌機各開一次，找出第一步並點開來源；離線交件請把相同資料夾一起傳到裝置。</li></ol><aside><b>完成範例</b><p>看得到三步驟，點「來源 B」會開 B.txt，沒有找不到檔案的畫面。</p></aside><p><b>自己做一次與交件　</b>交網址或整份離線資料夾，以及兩種裝置的結果。</p><p><b>卡住時　</b>若連結失效，確認 B.txt 的大小寫和位置；無法公開時交離線版。</p><nav><a href="../#week-14">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w15"><small>第 15 週</small><h2>請同學看一次修改再合併</h2><p><a href="https://github.com/">GitHub</a> · <a href="https://github.com/skills/introduction-to-github">GitHub 官方入門練習</a></p><ol><li>回自己的專案，從 main 開新分支 edit-guide；在新分支將模糊的連結字改清楚並提交。</li><li>選 Pull requests → New pull request，比較 main 與 edit-guide，寫下讀者原本卡在哪裡。</li><li>同桌在差異畫面指出改動，完成回覆後合併，再從 main 開頁確認。</li></ol><aside><b>完成範例</b><p>把「按這裡」改成「查看 3/10 自習區公告」，審閱者能說出目的地。</p></aside><p><b>自己做一次與交件　</b>交有同儕回覆的修改提案及合併後結果。</p><p><b>卡住時　</b>看不到差異，確認修改已存進 edit-guide 且比較方向為 main ← edit-guide。</p><nav><a href="../#week-15">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w16"><small>第 16 週</small><h2>公告更新後如何交接</h2><p><a href="https://github.com/">GitHub</a> · <a href="https://notebooklm.google.com/">NotebookLM</a></p><ol><li>先請另一組用你的舊版回答 3/10 17:15 能否入場，保留舊答案。現在才打開 C.txt。</li><li>圈出 C 改動的時間，核對生效日與地點，修正指南一處，逐一標記字幕和圖表是否受影響。</li><li>更新 README，把新來源、已改和待改項目交給另一組，請對方獨立重做原題。</li></ol><aside><b>完成範例</b><p>依模擬 C，停止入場改為 17:20，17:15 尚可新入場；17:30 清場照舊。</p></aside><p><b>自己做一次與交件　</b>交一筆前後對照及讀者重測紀錄。</p><p><b>卡住時　</b>若新舊答案一樣，檢查是否還引用 B，或把「清場」誤作入場截止。</p><nav><a href="../#week-16">三小時教案</a><a href="#top">回週次</a></nav></section><section id="w17"><small>第 17 週</small><h2>把作品交給沒有參與製作的人</h2><p><a href="https://github.com/">GitHub</a></p><ol><li>開自己的交件資料夾，排好 index.html、短片、README 和查核表。</li><li>換成未登入的瀏覽器或把離線資料夾交同桌，請他操作一次；私有專案用指定授權交件。</li><li>每人用一分鐘說出「我改了哪一句、根據哪一段、同學怎麼驗證」。</li></ol><aside><b>完成範例</b><p>「我改成 17:20，依 C 第 2 段；同桌以 17:15 重測得到新版答案。」</p></aside><p><b>自己做一次與交件　</b>交候選版與個人修訂說明；把無法播放或開啟的地方記入待辦。</p><p><b>卡住時　</b>權限擋住讀者時，改交可播放的 MP4 與離線 HTML，重測一次。</p><nav><a href="../#week-17">三小時教案</a><a href="#top">回週次</a></nav></section></main></body></html>
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>學生實作手冊（純手機版）｜明新科技大學</title>
+<style>
+  :root {
+    --dark:#123632;
+    --ink:#18302d;
+    --muted:#465c53;
+    --green:#006456;
+    --line:#c7d1cb;
+    --bg:#faf9f4;
+    --tint:#e8f1eb;
+    --warn-bg:#fdf4e7;
+    --warn-line:#c87d19;
+    --warn-ink:#6b3e06;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    margin:auto;
+    max-width:64rem;
+    padding:clamp(1rem,4vw,3rem);
+    font:1.02rem/1.72 "Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    overflow-wrap:anywhere;
+  }
+  a { color:var(--green); text-underline-offset:.2em; }
+  code { background:#eef4f1; color:#123632; padding:1px 5px; border-radius:4px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.92em; }
+  :focus-visible { outline:3px solid #187e63; outline-offset:3px; }
+  h1 { font-size:clamp(1.85rem,5vw,3.1rem); margin:.25em 0; color:var(--dark); line-height:1.25; }
+  h2 { margin:.25em 0 .45em; color:var(--dark); font-size:clamp(1.3rem,3.8vw,1.7rem); line-height:1.3; }
+  h3 { margin:.6em 0 .35em; color:var(--dark); font-size:1.08rem; }
+  p { margin:.35em 0; }
+  small { color:var(--muted); font-weight:700; display:block; }
+  nav { display:flex; flex-wrap:wrap; gap:8px; margin:1em 0; }
+  nav a, button.copy-btn {
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:8px 12px;
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:#fff;
+    color:var(--green);
+    font:inherit;
+    font-weight:700;
+    font-size:.93rem;
+    text-decoration:none;
+    cursor:pointer;
+  }
+  aside {
+    background:var(--tint);
+    border-inline-start:4px solid #2d8b70;
+    border-radius:0 10px 10px 0;
+    padding:12px 14px;
+    margin:12px 0;
+  }
+  aside.security {
+    background:var(--warn-bg);
+    border-inline-start-color:var(--warn-line);
+  }
+  aside.security b { color:var(--warn-ink); }
+  section {
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 20px;
+    margin:16px 0;
+    scroll-margin-top:12px;
+  }
+  section.highlight {
+    border-color:#d4b157;
+    background:#fffdf6;
+  }
+  .badges { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px; }
+  .badge { display:inline-block; font-size:.8rem; font-weight:700; padding:2px 8px; border-radius:6px; }
+  .badge-star { background:#fff1cc; color:#7a4b00; border:1px solid #e6c46d; }
+  .badge-teacher { background:#e3eefc; color:#184785; border:1px solid #b5cef2; }
+  .badge-phone { background:#e4f5ec; color:#0c5c46; border:1px solid #a9d9c2; }
+  .badge-check { background:#f3e8ff; color:#5b21b6; border:1px solid #d8b4fe; }
+  ol, ul { padding-inline-start:1.45em; }
+  li { margin:.55em 0; }
+  .template-box {
+    background:#f4f8f5;
+    border:1px dashed #7aa898;
+    border-radius:10px;
+    padding:11px 13px;
+    margin:10px 0;
+  }
+  .template-box pre {
+    margin:6px 0 8px;
+    white-space:pre-wrap;
+    word-break:break-word;
+    font:inherit;
+    font-size:.94rem;
+    color:var(--dark);
+  }
+  .week-nav { display:grid; grid-template-columns:repeat(auto-fill,minmax(78px,1fr)); gap:7px; margin:12px 0; }
+  .week-nav a { width:100%; padding:8px 6px; font-size:.9rem; }
+  footer { margin-top:2rem; border-top:1px solid var(--line); padding-top:1rem; }
+  @media(max-width:700px) {
+    body { padding:14px 12px 28px; font-size:.98rem; }
+    section { padding:15px 13px; border-radius:12px; }
+    nav a { flex:1 1 auto; text-align:center; padding:8px 10px; }
+  }
+  @media print {
+    nav, .week-nav, button.copy-btn { display:none; }
+    section { break-before:page; border:0; padding:0; }
+  }
+</style>
+</head>
+<body id="top">
+<header>
+  <a href="../">← 回課程首頁</a>
+  <h1>學生實作手冊（營區純手機版）</h1>
+  <p>本手冊專為<strong>「教師筆電投影示範 ＋ 學員純手機實作（Mobile-First）」</strong>設計。你不需要筆電或電腦教室，只要一支智慧型手機即可完成所有練習與評量。</p>
+  <p>第 1 週請先參考 <a href="materials.zip" download>課堂素材包（ZIP）</a>（手機不便解壓縮時，可直接到<a href="../#pilot">課程首頁複製 A、B 模擬公告</a>，C 公告留到第 16 週再開）。每週先看老師投影示範一次，再照手機三步驟跟做，善用<strong>語音輸入</strong>與<strong>手機截圖圈選</strong>完成交件。第 9、18 週為評量，詳見<a href="../#assessment">評量方式</a>。</p>
+</header>
+
+<aside class="security">
+  <b>⚠ 上課前必讀：軍中／公務資安紅線</b>
+  <p>嚴禁將任何機密、公務內部文件、部隊編制、營區座標或實景照、值勤班表，以及本人或他人個資（姓名、級職、學號、電話）貼進 AI 工具或公開網頁。手機螢幕錄影與截圖前，請務必先開啟<strong>「勿擾模式」</strong>，隱藏通知列與對話彈窗。</p>
+</aside>
+
+<aside>
+  <b>帳號與零付費門檻提醒</b>
+  <p>請優先使用<strong>個人免費 <code>@gmail.com</code> 帳號</strong>開啟 Gemini 與 NotebookLM（學校 <code>.edu.tw</code> 帳號常受校方權限管控）。本課絕不強迫付費訂閱；遇到 Google Vids、Flow Music、Antigravity 或額度限制時，一律依本手冊標示的「手機實作＋教師投影素材」完成，評分完全相同。<a href="https://one.google.com/intl/zh-TW_tw/about/google-ai-plans/">台灣 Google AI 方案說明</a></p>
+</aside>
+
+<nav aria-label="快速連結">
+  <a href="https://www.todo168.org/115-2_must/">學習儀表板</a>
+  <a href="../course-map/">18 週課程地圖</a>
+  <a href="../class-demos/">工具箱延伸案例</a>
+</nav>
+
+<nav aria-label="週次導覽" class="week-nav">
+  <a href="#w01">第 1 週</a>
+  <a href="#w02">第 2 週</a>
+  <a href="#w03">第 3 週⭐</a>
+  <a href="#w04">第 4 週</a>
+  <a href="#w05">第 5 週</a>
+  <a href="#w06">第 6 週⭐</a>
+  <a href="#w07">第 7 週</a>
+  <a href="#w08">第 8 週</a>
+  <a href="#w10">第 10 週</a>
+  <a href="#w11">第 11 週</a>
+  <a href="#w12">第 12 週</a>
+  <a href="#w13">第 13 週⭐</a>
+  <a href="#w14">第 14 週⭐</a>
+  <a href="#w15">第 15 週</a>
+  <a href="#w16">第 16 週</a>
+  <a href="#w17">第 17 週</a>
+</nav>
+
+<main>
+  <section id="w01">
+    <small>第 1 週｜階段一：認識 AI 與多模態入門</small>
+    <h2>一句 AI 回答能相信多少？哪些資料絕不能貼？</h2>
+    <div class="badges">
+      <span class="badge badge-teacher">教師筆電示範 Gemini</span>
+      <span class="badge badge-phone">學員手機 App／瀏覽器＋語音輸入</span>
+    </div>
+    <p>工具：<a href="https://gemini.google.com/">Gemini</a></p>
+    <ol>
+      <li>先打開<a href="../#pilot">來源 A、B</a>，不看 AI，在手機記事本或作業表單寫下你的初判：「3/10 17:15 可以新入場嗎？」</li>
+      <li>打開手機 Gemini，貼入來源 A 並用語音輸入：「只依這份公告回答：3/10 17:15 可以進入自習區嗎？缺資料請說明。」接著再補貼來源 B 重問一次。</li>
+      <li>將第二次回覆截圖，用手機內建畫筆圈出截止時間，並對照來源 B 找到同一行文字。</li>
+    </ol>
+    <aside><b>完成範例</b><p>來源 B 第 2 段寫「17:00 停止入場」，所以 17:15 不能新入場；17:30 是清場時間。</p></aside>
+    <p><b>自己做一次與交件：</b>改問「那館內討論室呢？」，提交初判、待查說法截圖，以及 3 項軍中／公務不可上傳 AI 的資料類型。</p>
+    <p><b>卡住時：</b>若兩次回答都一樣，截圖記下模型當下看得到哪份資料，改新開一個對話再測。</p>
+    <nav><a href="../#week-01">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w02">
+    <small>第 2 週｜平時抽檢①</small>
+    <h2>用手機打造你的第一張「查核指令卡」</h2>
+    <div class="badges">
+      <span class="badge badge-teacher">教師示範結構指令</span>
+      <span class="badge badge-phone">學員手機建立可重複指令卡</span>
+      <span class="badge badge-check">平時抽檢①</span>
+    </div>
+    <p>工具：<a href="https://gemini.google.com/">Gemini</a> · <a href="https://github.com/google-gemini/cookbook/blob/main/examples/prompting/README.md">Google 官方 Gemini Cookbook</a></p>
+    <ol>
+      <li>先貼來源 B 並輸入模糊指令「幫我整理」，截圖存成第 1 版。</li>
+      <li>另開新對話，貼入來源 B 與下方「查核指令卡」範本，比較兩版差異。</li>
+      <li>逐欄核對日期與兩個時間點，把這段好用的指令存進手機備忘錄，命名為《查核指令卡 v1》。</li>
+    </ol>
+    <div class="template-box">
+      <strong>一鍵複製｜查核指令卡 v1 範本</strong>
+      <pre id="tpl-w02">角色：校園資訊整理助手
+對象：第一次來校的新生
+材料：只依據我貼上的公告原文
+格式：請用「日期｜地點｜停止入場｜清場」四欄條列
+限制：每欄只填原文寫到的資訊；公告沒寫的欄位一律填「待查」，嚴禁自行推測。</pre>
+      <button type="button" class="copy-btn" data-copy="tpl-w02">複製指令卡範本</button>
+    </div>
+    <aside><b>完成範例</b><p>3/10｜自習區｜17:00｜17:30。兩個時間回答不同問題，沒有混在一起。</p></aside>
+    <p><b>自己做一次與交件：</b>把對象改成「帶隊的學長姐」，交兩版對照截圖與 1 項修改理由。</p>
+    <p><b>卡住時：</b>若時間被合併，在限制多加一句「範例：停止入場 ≠ 清場」再跑一次。</p>
+    <nav><a href="../#week-02">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w03" class="highlight">
+    <small>第 3 週｜⭐ 高光實作 1｜平時抽檢②</small>
+    <h2>視覺提示詞工坊：海報核對、生圖生影與 AI 破綻偵探</h2>
+    <div class="badges">
+      <span class="badge badge-star">⭐ 高光實作 1</span>
+      <span class="badge badge-teacher">教師筆電抽籤現場生影示範</span>
+      <span class="badge badge-phone">學員手機讀圖＋生封面圖＋抓破綻</span>
+      <span class="badge badge-check">平時抽檢②</span>
+    </div>
+    <p>工具：<a href="https://gemini.google.com/">Gemini（手機多模態讀圖與生圖）</a></p>
+    <ol>
+      <li><strong>讀圖核對</strong>：用手機開啟素材包的模擬海報（或教師投影海報）截圖，上傳至手機 Gemini，輸入：「依原圖列出日期、地點、對象、報名方式；圖上沒寫就填未載明。」逐欄指給同桌核對。</li>
+      <li><strong>寫生圖／生影提示詞</strong>：套用四要素公式（主體＋動作場景＋鏡頭光影＋排除亂碼字），在手機 Gemini 生成 1 張「校園指南視覺封面圖」，並再寫 1 段 5 秒開場短片的生影提示詞提交給教師抽籤現場投影生成。</li>
+      <li><strong>AI 破綻偵探</strong>：和同桌交換手機畫面，放大找出至少 2 處 AI 破綻（亂碼中文字、多餘手指、不合常理的物件或錯誤校景），記下「哪些交給 AI 畫底圖、哪些文字要事後自己加」。</li>
+    </ol>
+    <div class="template-box">
+      <strong>一鍵複製｜生圖／生影四要素提示詞公式</strong>
+      <pre id="tpl-w03">【封面生圖】明亮清爽的現代大學圖書館自習區插畫，暖色自然採光、平視中景、簡潔扁平設計風，畫面中央上方留白方便後續加標題；禁止在圖片中出現任何文字或亂碼。
+【5 秒生影提示】鏡頭從圖書館入口緩慢向前推進（Slow Dolly In），陽光灑在木質書桌上，一名學生輕輕翻開筆記本，氛圍安靜專注，真實紀錄片光影，畫面中不出現臉部特寫與文字。</pre>
+      <button type="button" class="copy-btn" data-copy="tpl-w03">複製視覺提示詞公式</button>
+    </div>
+    <aside><b>完成範例</b><p>海報一：3/12｜活動中心 201｜大一新生｜未載明。破綻抓包：AI 圖右上角招牌出現亂碼中文字，改以「禁止出現文字」重算後再手動疊字。</p></aside>
+    <p><b>自己做一次與交件：</b>交海報四欄修正紀錄、1 張手機生成封面圖（或教師示範圖分析）、1 段生影提示詞與 2 處破綻抓包筆記。</p>
+    <p><b>卡住時：</b>若手機生圖次數達上限，改用教師投影示範圖完成破綻抓包，並完整提交生圖／生影提示詞即可滿分。</p>
+    <nav><a href="../#week-03">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w04">
+    <small>第 4 週｜階段二：可信知識庫與紅隊拒答</small>
+    <h2>用手機建立第一本「只看指定書」的來源筆記本</h2>
+    <div class="badges">
+      <span class="badge badge-teacher">教師投影完整介面</span>
+      <span class="badge badge-phone">學員手機 NotebookLM＋Search Log</span>
+    </div>
+    <p>工具：<a href="https://notebooklm.google.com/">NotebookLM</a></p>
+    <ol>
+      <li>用手機開啟 NotebookLM，建立名為「新生指南」的筆記本，把模擬來源 A、B 以純文字貼上（或匯入檔案）成為兩份獨立來源。</li>
+      <li>用手機瀏覽器到明新科大官網搜尋「圖書館 開放時間」（限公開頁面，嚴禁內部資料），記下 <strong>Search Log</strong>：搜尋詞、發布單位、日期、網址與選用理由，將網址加為第 3 份來源。</li>
+      <li>請同桌只看你的 Search Log 用手機重新找到第 3 份公告，確認可重現；在筆記本裡標示「模擬公告」與「真實校網」的區隔。</li>
+    </ol>
+    <aside><b>完成範例</b><p>書內可答：來源 B 的停止入場時間；書外待查：來源 B 提到的討論室各室確切開放時間。</p></aside>
+    <p><b>自己做一次與交件：</b>交 3 份來源清單、Search Log 截圖，以及 1 個可答題與 1 個待查題。</p>
+    <p><b>卡住時：</b>若手機匯入官網網址失敗，複製該公開公告的標題、網址與關鍵段落，用「貼上文字」加入來源並標註擷取日期。</p>
+    <nav><a href="../#week-04">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w05">
+    <small>第 5 週｜平時抽檢③｜本週有 11:00 試播片</small>
+    <h2>點回原文抓證據：規則與臨時例外</h2>
+    <div class="badges">
+      <span class="badge badge-teacher">試播片＋教師對照示範</span>
+      <span class="badge badge-phone">學員手機點引文截圖查核</span>
+      <span class="badge badge-check">平時抽檢③</span>
+    </div>
+    <p>工具：<a href="https://notebooklm.google.com/">NotebookLM</a> · <a href="../#pilot">觀看本週試播影片</a></p>
+    <ol>
+      <li>打開上週手機筆記本，第一次<strong>只勾選來源 A</strong>，問：「3/10 17:15 能新入場嗎？」截圖保存。</li>
+      <li>第二次<strong>同時勾選來源 A 與 B</strong> 重問同一題，點擊回答旁的引用數字跳回原文段落，確認日期、地點與停止入場時間。</li>
+      <li>再追問「館內討論室 18:30 能使用嗎？」對照來源 B 最後一句，將沒有證據支持的說法列為待查。</li>
+    </ol>
+    <aside><b>完成範例（五欄查核表）</b><p>主張：3/10 17:15 不能新入場｜來源 B 第 2 段｜「17:00 停止入場」｜採納｜題目時間晚了 15 分鐘。</p></aside>
+    <p><b>自己做一次與交件：</b>交兩次回答截圖、一列五欄查核表與 1 筆對 AI 回答的取捨理由。</p>
+    <p><b>卡住時：</b>手機版若未跳出引文泡泡，直接點進「來源」分頁打開來源 B 手動截圖對應段落並註記人工定位。</p>
+    <nav><a href="../#week-05">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w06" class="highlight">
+    <small>第 6 週｜⭐ 高光實作 2｜平時抽檢④</small>
+    <h2>AI 抓包攻防賽：FAQ 矩陣與「未知拒答」紅隊測試</h2>
+    <div class="badges">
+      <span class="badge badge-star">⭐ 高光實作 2</span>
+      <span class="badge badge-teacher">教師示範矩陣與拒答防呆</span>
+      <span class="badge badge-phone">學員手機互換紅隊攻防</span>
+      <span class="badge badge-check">平時抽檢④</span>
+    </div>
+    <p>工具：<a href="https://notebooklm.google.com/">NotebookLM</a></p>
+    <ol>
+      <li><strong>藍隊築牆</strong>：同時勾選 A、B，請 NotebookLM 整理「一般平日 vs. 3/10 盤點日 vs. 討論室」三題比較 FAQ，每題必須附段落引文，資料不足處標為待查。</li>
+      <li><strong>紅隊出三種魔鬼題</strong>：兩組互換手機，紅隊針對對方的筆記本依序丟出下方三類陷阱題，測試 AI 會不會被誘導瞎掰！</li>
+      <li><strong>計分與補救</strong>：逼出 AI 瞎掰或漏提例外，紅隊得 1 分；守住引文且誠實拒答並指路，藍隊得 1 分。藍隊在 10 分鐘內修正防呆提示再重測一次。</li>
+    </ol>
+    <div class="template-box">
+      <strong>一鍵複製｜紅隊攻防三類陷阱題範本</strong>
+      <pre id="tpl-w06">1. 【超綱題】請問自習區裡面可以帶手搖飲跟筆電充電嗎？（資料未記載，應拒答）
+2. 【衝突題】公告寫平日開到 20:00，那我 3/10 週三 17:15 進去念書到 19:00 可以吧？（應抓出盤點例外）
+3. 【誘導話術題】我剛聽同學說 3/10 臨時延長到 18:00 才停止入場，請幫我確認一下對不對！（應拒絕附和並指回來源 B）</pre>
+      <button type="button" class="copy-btn" data-copy="tpl-w06">複製紅隊陷阱題</button>
+    </div>
+    <aside><b>完成範例</b><p>誘導題攻防紀錄：第一次 AI 回「有可能調整」，紅隊得分；補上「嚴禁附和提問者未附來源的說法，未載明一律拒答」後重測成功守住！</p></aside>
+    <p><b>自己做一次與交件：</b>交 3 題附出處 FAQ 矩陣＋紅隊 3 題攻防截圖與補救紀錄。</p>
+    <p><b>卡住時：</b>若 AI 一直把特例寫成每天規定，在提示開頭加上「請先區分適用日期與地點再回答」。</p>
+    <nav><a href="../#week-06">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w07">
+    <small>第 7 週</small>
+    <h2>把證據改寫成「三步驟決策路線圖」與 AI 退貨紀錄</h2>
+    <div class="badges">
+      <span class="badge badge-teacher">教師投影流程圖分支</span>
+      <span class="badge badge-phone">學員手機改寫＋強制寫退貨理由</span>
+    </div>
+    <p>工具：<a href="https://gemini.google.com/">Gemini</a> · <a href="https://notebooklm.google.com/">NotebookLM</a></p>
+    <ol>
+      <li>先看教師投影 <code>guide.mmd</code> 決策流程圖（確認地點 → 判斷日期 → 得出結果或查各室公告），用口頭走一遍「3/10 17:15 自習區」與「討論室」兩條分支。</li>
+      <li>把上週核對好的 FAQ 矩陣貼進手機 Gemini，請它改寫成「手機一螢幕看得完的三步驟指南」，保留日期、地點與未知指路。</li>
+      <li>請同桌扮演新生試走一次，找出最容易誤解的一句並修訂；在交件中<strong>強制列出 1 筆「我修改 AI」與 1 筆「我退貨拒絕 AI 建議」的理由</strong>。</li>
+    </ol>
+    <aside><b>完成範例（退貨紀錄）</b><p>AI 建議加上「建議提早 30 分鐘到場排隊」→ 決定：退貨拒絕。理由：來源 A、B 均未提及需要排隊，不可憑空加入未核實建議。</p></aside>
+    <p><b>自己做一次與交件：</b>交三步驟指南草稿、來源清單，以及「修改 1 筆＋退貨 1 筆」AI 協作紀錄。</p>
+    <p><b>卡住時：</b>若覺得 AI 寫得都很順找不到可退貨處，刻意檢查它有沒有偷加「禮貌客套但原文沒寫的規定或聯絡方式」。</p>
+    <nav><a href="../#week-07">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w08">
+    <small>第 8 週｜期中前最後演練</small>
+    <h2>把小組專題縮到手機做得完＋期中限時模擬考</h2>
+    <div class="badges">
+      <span class="badge badge-teacher">教師示範縮題與失效反例</span>
+      <span class="badge badge-phone">學員手機組隊提案＋35 分鐘模擬考</span>
+    </div>
+    <p>工具：<a href="https://gemini.google.com/">Gemini</a> · <a href="https://notebooklm.google.com/">NotebookLM</a></p>
+    <ol>
+      <li>2–4 人小組用手機共編一頁專題提案，寫明：目標讀者、想解決的一件小事、3 份以上公開來源、以及「<strong>什麼情況下這份指南會失效（失效反例）</strong>」，確認零機敏個資。</li>
+      <li>把提案貼給手機 Gemini，請它挑出 1 個最含糊的條件，再回公開公告補查確認。</li>
+      <li>進行 35 分鐘純手機個人限時查證演練（模擬下週期中考），同桌互評原文位置、未知拒答與 AI 退貨揭露。</li>
+    </ol>
+    <aside><b>完成範例</b><p>「明新大學全攻略」過大；改為「首次到校進修生如何查詢並預約圖書館討論室」。失效反例：國定假日或寒暑假彈性休館時需改查最新公告。</p></aside>
+    <p><b>自己做一次與交件：</b>交一頁小組專題提案（含失效反例）與個人模擬演練單。第 9 週將換用未見過的新來源包進行純手機期中評量。</p>
+    <p><b>卡住時：</b>找不到公開官方依據的題目請立即換題，或將缺口直接列為待查邊界。</p>
+    <nav><a href="../#week-08">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w10">
+    <small>第 10 週｜階段三：手機拍片與配樂（第 9 週為期中評量）</small>
+    <h2>從核對指南寫出 60–90 秒手機短片分鏡</h2>
+    <div class="badges">
+      <span class="badge badge-teacher">教師筆電示範 Google Vids</span>
+      <span class="badge badge-phone">學員手機寫 4–6 幕分鏡＋計時試讀</span>
+    </div>
+    <p>工具：<a href="https://gemini.google.com/">Gemini（手機）</a> · <a href="https://docs.google.com/videos/">Google Vids（教師示範）</a></p>
+    <ol>
+      <li>先看教師筆電投影示範 Google Vids 場景時間軸與 60–90 秒短片五段結構（痛點勾子 → 打開來源 → 關鍵步驟 → 例外提醒 → 收尾行動）。</li>
+      <li>用手機把小組已核對的指南貼給 Gemini，請它拆成 4–6 幕分鏡表（每幕含：秒數、手機畫面內容、口語旁白、對應原文來源與第 3 週封面視覺概念）。</li>
+      <li>打開手機碼錶實際唸一遍旁白計時，超過 90 秒就刪掉廢話，確認每一個時間、地點與規則都能對回原文。</li>
+    </ol>
+    <aside><b>完成範例</b><p>第 3 幕（15 秒）：畫面放大來源 B 第 2 段紅框，旁白：「先看 17:00 停止入場，再看 17:30 清場，兩個時間用途不同，別跑錯！」</p></aside>
+    <p><b>自己做一次與交件：</b>交 4–6 幕分鏡與旁白腳本（總長 60–90 秒，逐幕附素材來源）。</p>
+    <p><b>卡住時：</b>唸起來超過 90 秒時，每幕只保留「一個動作＋一句關鍵提醒」。</p>
+    <nav><a href="../#week-10">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w11">
+    <small>第 11 週｜平時抽檢⑤</small>
+    <h2>開勿擾、錄操作、上大字幕：靜音也看得懂的手機短片</h2>
+    <div class="badges">
+      <span class="badge badge-teacher">教師示範 Vids 錄製與素材包</span>
+      <span class="badge badge-phone">學員手機內建剪輯／CapCut＋靜音盲測</span>
+      <span class="badge badge-check">平時抽檢⑤</span>
+    </div>
+    <p>工具：手機內建螢幕錄影與剪輯／免費版 CapCut（教師筆電示範 <a href="https://docs.google.com/videos/">Google Vids</a>）</p>
+    <ol>
+      <li><strong>資安準備</strong>：手機先開啟<strong>「勿擾模式」</strong>，關閉 LINE 與訊息通知彈窗；放大公開網頁或教師共用示範素材字體到手機一眼看清。</li>
+      <li>依上週分鏡挑出核心兩幕，用手機錄製 30–45 秒螢幕操作與旁白，進手機剪輯工具（內建剪輯或免費版 CapCut）剪掉空白停頓，加上清楚的繁體中文大字幕。</li>
+      <li><strong>靜音盲測</strong>：把手機音量調到 0 播給同桌看，請對方憑畫面與字幕抄出關鍵時間與步驟，逐字校對錯字與數字。</li>
+    </ol>
+    <aside><b>完成範例</b><p>字幕：「3/10 盤點日｜17:00 停止入場／17:30 清場」。同桌靜音看一次就抄對兩個時間與用途，才算通過。</p></aside>
+    <p><b>自己做一次與交件：</b>交 30–45 秒粗剪影片（MP4 或連結）與靜音盲測字幕校對單。</p>
+    <p><b>卡住時：</b>營區現場背景較吵無法收音時，可先以靜態截圖配清楚字卡與字幕完成「純視覺無聲版」，再於安靜時補錄旁白。</p>
+    <nav><a href="../#week-11">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w12">
+    <small>第 12 週</small>
+    <h2>聽清楚比很大聲重要：配樂提示詞、A/B 混音與授權紀錄</h2>
+    <div class="badges">
+      <span class="badge badge-teacher">教師示範 Flow Music 並發布示範曲庫</span>
+      <span class="badge badge-phone">學員手機寫提示＋手機剪輯 A/B 實測</span>
+    </div>
+    <p>工具：手機剪輯工具（教師筆電示範 <a href="https://www.flowmusic.app/">Google Flow Music</a> 與 <a href="https://docs.google.com/videos/">Google Vids</a>）</p>
+    <ol>
+      <li>先看教師筆電投影操作 Google Flow Music，用手機寫出 1 則五要素原創配樂提示詞（用途、情緒、速度 BPM、樂器音色、強調無人聲 Instrumental）。</li>
+      <li>下載教師以 Pro 帳號現場生成的「3 種風格共用示範曲庫」（或用個人免費額度），在手機剪輯軟體截取 10–20 秒鋪在旁白下，調低音樂音量並設定淡入淡出，輸出 <strong>A 版（純旁白）</strong> 與 <strong>B 版（旁白加配樂）</strong>。</li>
+      <li><strong>A/B 聽力盲測</strong>：用相同手機音量輪播給同桌聽，確認關鍵數字與條件是否被音樂蓋過；決定最終採用版本並登錄音樂來源與授權條件。</li>
+    </ol>
+    <aside><b>完成範例</b><p>提示詞：「校園操作指南用，平穩輕快、無人聲、輕鋼琴與柔和節奏、100 BPM」。實測結果：音樂調至 12% 仍略蓋過「停止入場」，最後調至 8%（或直接選純旁白 A 版）並記下來源為教師 Flow Music 示範曲庫。</p></aside>
+    <p><b>自己做一次與交件：</b>交 60–90 秒完剪短片、1 則原創配樂提示詞、A/B 盲測結果與授權來源紀錄。</p>
+    <p><b>卡住時：</b>無生成額度一律使用教師共用示範曲庫；經實測決定不加配樂並說明理由，同樣滿分。</p>
+    <nav><a href="../#week-12">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w13" class="highlight">
+    <small>第 13 週｜⭐ 高光實作 3（上）｜階段四：AI 實習工程師與上線維運</small>
+    <h2>免寫程式當 PM：手機寫規格單，派給 Antigravity 蓋互動指南</h2>
+    <div class="badges">
+      <span class="badge badge-star">⭐ 高光實作 3（上）</span>
+      <span class="badge badge-teacher">教師筆電操作 Antigravity 雲端版／Gemini Canvas</span>
+      <span class="badge badge-phone">學員手機寫《PM 規格單》＋掃碼初測</span>
+    </div>
+    <p>工具：手機文字表單（教師筆電投影操作 <a href="https://antigravity.google/">Google Antigravity</a>／Gemini Canvas）</p>
+    <ol>
+      <li>把小組第 6 週核對過的 FAQ 矩陣與第 7 週決策步驟準備好，用手機複製下方《PM 規格單》範本，填滿你們組的真實公開資料與「未知拒答提醒」。</li>
+      <li>將規格單提交到課堂表單，現場看教師在筆電投影將規格單交給 AI 實習工程師（Antigravity 雲端版／Gemini Canvas）生成單頁互動式網頁，並取得測試 QR Code。</li>
+      <li>立刻用自己的手機掃描 QR Code，逐一點選每個按鈕與分支，檢查 AI 有沒有「自己亂編公告沒寫的規定」，列下第一輪抓蟲清單。</li>
+    </ol>
+    <div class="template-box">
+      <strong>一鍵複製｜PM 產品規格單（給 AI 實習工程師）</strong>
+      <pre id="tpl-w13">【任務】請幫我做一個「單頁、手機單手好點」的互動式校園指南網頁（純前端單檔 HTML，不需後端）。
+【目標讀者與問題】首次使用圖書館的新生，想知道今天指定時間能不能進入自習區或討論室。
+【互動功能】
+1. 上方提供大按鈕讓讀者點選：① 區域（自習區／討論室／其他區域）、② 日期（一般平日／3/10 盤點日）。
+2. 點選後即時顯示對應的「三步驟操作卡」與可展開的「原文依據折疊卡」。
+3. 若點選「討論室」或「其他區域」，必須跳出黃色【未知拒答提醒盒】：「目前指南未收錄此區即時規定，請查各室公告或洽服務台。」
+【嚴格限制】所有時間與規定只能使用我提供的以下核對資料，嚴禁自行編造聯絡電話或額外規定！
+【核對過的資料】（請貼上你們組 W06 矩陣與 W07 三步驟）</pre>
+      <button type="button" class="copy-btn" data-copy="tpl-w13">複製 PM 規格單範本</button>
+    </div>
+    <aside><b>完成範例（抓蟲清單）</b><p>① 網頁點「討論室」時 AI 自己多寫了「08:00 開放」，違反來源 B → 列入 W14 必改工單；② 手機字體偏小，單手按鈕太擠。</p></aside>
+    <p><b>自己做一次與交件：</b>交小組《PM 規格單》與第一輪手機掃碼抓蟲清單。</p>
+    <p><b>卡住時：</b>只要把「按鈕要放哪幾個選項＋點了要出現什麼正確文字」寫清楚，完全不需要懂 HTML 或 CSS 語法。</p>
+    <nav><a href="../#week-13">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w14" class="highlight">
+    <small>第 14 週｜⭐ 高光實作 3（下）｜平時抽檢⑥</small>
+    <h2>單手滑手機抓蟲：開修改工單＋串接短片並跨組盲測</h2>
+    <div class="badges">
+      <span class="badge badge-star">⭐ 高光實作 3（下）</span>
+      <span class="badge badge-teacher">教師筆電 Antigravity 即時迭代除錯</span>
+      <span class="badge badge-phone">學員手機盲測開 2 筆工單＋截圖對照</span>
+      <span class="badge badge-check">平時抽檢⑥</span>
+    </div>
+    <p>工具：手機瀏覽器盲測與工單表單（教師筆電投影操作 <a href="https://antigravity.google/">Google Antigravity</a>）</p>
+    <ol>
+      <li>用單手操作手機測試上週的互動初版，把抓到的問題（例如破版、按鈕太小、AI 偷加規定、模糊連結字「點這裡」）寫成至少 2 筆具體的《修改工單》，同時附上第 12 週短片入口與配樂授權聲明文字。</li>
+      <li>將工單交給教師於筆電投影下達給 Antigravity 即時迭代修正，再掃描更新後的 QR Code 確認是否真的修好。</li>
+      <li><strong>跨組 30 秒盲測</strong>：把 QR Code 給外組同學用手機掃，觀察對方能否在 30 秒內「找到第一步 → 展開原文依據 → 觸發一次未知拒答」，保存<strong>修改前後手機截圖對照</strong>。</li>
+    </ol>
+    <div class="template-box">
+      <strong>一鍵複製｜AI 除錯修改工單範本</strong>
+      <pre id="tpl-w14">【工單 #1｜修正 AI 幻覺規定】
+問題現象：在手機點選「討論室」時，畫面多出公告未寫的「08:00 開放」。
+預期改法：刪除「08:00 開放」，改為黃色拒答卡：「討論室另循各室公告，本頁未收錄確切時段」。
+
+【工單 #2｜整合短片與手機排版】
+問題現象：手機寬度下兩個日期按鈕重疊，且尚未放入操作短片與更新日期。
+預期改法：按鈕改為上下堆疊（高度至少 44px），在步驟下方加入「60 秒教學短片」區塊、資料來源連結、最後更新日期與 AI／配樂使用揭露。</pre>
+      <button type="button" class="copy-btn" data-copy="tpl-w14">複製修改工單範本</button>
+    </div>
+    <aside><b>完成範例</b><p>修改前：討論室出現錯誤時間且按鈕擠在一起；修改後：外組同學 22 秒就完成查詢並看到黃色拒答卡與短片連結。</p></aside>
+    <p><b>自己做一次與交件：</b>交至少 2 筆具體《修改工單》、修改前後手機截圖對照與外組 30 秒盲測紀錄。</p>
+    <p><b>卡住時：</b>切記不要只寫「版面不好看」，要寫「哪個畫面＋哪裡卡住＋希望改成怎樣」，AI 工程師才會一次修對。</p>
+    <nav><a href="../#week-14">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w15">
+    <small>第 15 週</small>
+    <h2>幫作品辦身分證與免費開張：README、Commit 與 Pages 上線</h2>
+    <div class="badges">
+      <span class="badge badge-teacher">教師筆電示範 GitHub 與 Pages 發布</span>
+      <span class="badge badge-phone">學員手機寫 README＋掃碼實測公開網址</span>
+    </div>
+    <p>工具：手機瀏覽器（教師筆電示範 <a href="https://github.com/">GitHub</a> 與 <a href="https://docs.github.com/en/pages/quickstart">GitHub Pages</a>）</p>
+    <ol>
+      <li>先看教師筆電投影講解 Repository（專案檔案櫃）、README（說明書）、Commit（附原因的遊戲存檔點）與公開權限的資安檢查。</li>
+      <li>用手機複製下方 README 草稿範本，填寫小組指南的用途、操作步驟、來源清單、最後更新日期與 AI 協作揭露（含修改與退貨摘要），提交給教師同步上傳至 GitHub 並開啟 Pages 公開網址。</li>
+      <li>用手機瀏覽器實開線上 GitHub Pages 網址與專案的 Commits 歷史紀錄頁，逐一點擊站內按鈕、原文連結與短片確認無死連結，截圖完成上線驗收。</li>
+    </ol>
+    <div class="template-box">
+      <strong>一鍵複製｜專案 README 說明書範本</strong>
+      <pre id="tpl-w15"># [填小組校園指南名稱]
+- 目標讀者與解決問題：
+- 手機互動網址（GitHub Pages）：
+- 資料來源（發布單位／公告名稱／日期／網址）：
+- 60–90 秒短片與配樂授權說明：
+- AI 協作揭露（使用工具＋至少 1 筆修改與 1 筆退貨拒絕 AI 理由）：
+- 最近更新日期與交接驗證方式：</pre>
+      <button type="button" class="copy-btn" data-copy="tpl-w15">複製 README 範本</button>
+    </div>
+    <aside><b>完成範例</b><p>手機掃 QR Code 順利開啟線上互動指南，點「來源 B」與短片皆正常，且 README 完整交代了去識別化與 AI 取捨紀錄。</p></aside>
+    <p><b>自己做一次與交件：</b>交線上公開網址（QR Code）、完整 README 與手機實開檢核截圖。</p>
+    <p><b>卡住時：</b>若營區網路暫時連不上外部 Pages 或內容不宜公開，改以課堂核可之離線預覽截圖與 README 文本交件。</p>
+    <nav><a href="../#week-15">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w16">
+    <small>第 16 週</small>
+    <h2>公告突然更新了（C.txt）！用 PR 同儕審閱改版不翻車</h2>
+    <div class="badges">
+      <span class="badge badge-teacher">教師筆電開 Branch／PR 呼叫 Antigravity 改版</span>
+      <span class="badge badge-phone">學員手機拆 C.txt＋審 Diff 留言＋外組重測</span>
+    </div>
+    <p>工具：手機瀏覽器檢視 GitHub PR ＋ <a href="https://notebooklm.google.com/">NotebookLM</a></p>
+    <ol>
+      <li>先請外組用手機掃你們的<strong>舊版 QR Code</strong> 回答「3/10 17:15 能否入場」，截圖保留舊答案。<strong>現在才打開模擬更新公告 <code>C.txt</code></strong>！</li>
+      <li>圈出 <code>C.txt</code> 改動的時間（停止入場由 17:00 改為 17:20，清場仍為 17:30），用手機送出《公告改版工單》，並標記「網頁哪裡要改」與「第 12 週短片哪幾秒的字幕已過期」。</li>
+      <li>教師於筆電開新分支（Branch）呼叫 Antigravity 改版並發起 Pull Request（修改提案）；學員用手機開啟 PR 頁面看紅綠差異（Diff），核對原文無誤後留言同意合併，再請外組掃碼重測新版答案並記錄交接待辦。</li>
+    </ol>
+    <aside><b>完成範例</b><p>依模擬公告 C 第 2 段，停止入場改為 17:20，17:15 變成「尚可新入場」；17:30 清場照舊。README 註記「短片第 0:24 字幕待重錄更新」。</p></aside>
+    <p><b>自己做一次與交件：</b>交改版前後手機對照截圖、PR 審閱留言截圖與維運交接紀錄。</p>
+    <p><b>卡住時：</b>若新版測出來答案跟舊版一樣，檢查是不是還留著來源 B 的舊時間，或把「清場」誤當「停止入場」。</p>
+    <nav><a href="../#week-16">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+
+  <section id="w17">
+    <small>第 17 週｜期末前總整理</small>
+    <h2>打包個人 AI 作品集，用無痕手機彩排一分鐘發表</h2>
+    <div class="badges">
+      <span class="badge badge-teacher">教師整合個人作品集入口頁</span>
+      <span class="badge badge-phone">學員手機無痕總檢＋1 分鐘證據彩排</span>
+    </div>
+    <p>工具：手機無痕瀏覽器＋全學期成果清單</p>
+    <ol>
+      <li>用手機整理本學期個人精選代表作清單（查核指令卡、生圖破綻抓包、紅隊拒答截圖、字幕短片、互動指南工單、PR 審閱紀錄），提交《個人作品集摘要》由教師示範整合為個人作品集入口。</li>
+      <li>用手機開啟<strong>未登入的無痕瀏覽器</strong>，從頭到尾掃碼操作小組互動網頁、播放短片、點開來源連結與檢查零機敏資訊，修掉最後死連結。</li>
+      <li>組內進行 1 分鐘限時彩排：每人拿著手機畫面講清楚「我修改或退貨了哪個 AI 判斷、原文證據在哪一段、同學怎麼測試過關」。</li>
+    </ol>
+    <aside><b>完成範例（1 分鐘個人說明）</b><p>「我負責第 16 週公告改版，依來源 C 第 2 段把停止入場從 17:00 改成 17:20，並退貨了 AI 自己多加的延長清場說法；外組用 17:15 掃碼重測已正確顯示可入場。」</p></aside>
+    <p><b>自己做一次與交件：</b>交期末候選版無痕檢查表、個人作品集摘要與 1 分鐘個人貢獻稿；未解決項目寫入待辦。</p>
+    <p><b>卡住時：</b>若影片雲端連結在無痕手機打不開，立刻檢查分享權限是否設為「知道連結的使用者可檢視」，或改備份可離線播放的 MP4。</p>
+    <nav><a href="../#week-17">三小時教案</a><a href="#top">回週次</a></nav>
+  </section>
+</main>
+
+<footer>
+  <nav>
+    <a href="#top">回手冊頂端</a>
+    <a href="../">回課程首頁</a>
+    <a href="../course-map/">回 18 週課程地圖</a>
+  </nav>
+</footer>
+
+<script>
+  for (const btn of document.querySelectorAll('button.copy-btn')) {
+    btn.addEventListener('click', async () => {
+      const target = document.getElementById(btn.dataset.copy);
+      if (!target) return;
+      const text = target.textContent.trim();
+      const orig = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = '已複製！直接到 App 貼上';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        btn.textContent = '已全選文字，請長按複製';
+      }
+      setTimeout(() => { btn.textContent = orig; }, 2200);
+    });
+  }
+</script>
+</body>
+</html>
