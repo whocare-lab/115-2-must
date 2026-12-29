@@ -85,15 +85,21 @@
   .badge-phone { background:#e4f5ec; color:#0c5c46; border:1px solid #a9d9c2; }
   .badge-check { background:#f3e8ff; color:#5b21b6; border:1px solid #d8b4fe; }
   .metaphor { font-size:.93rem; color:var(--muted); background:#f4f8f5; padding:6px 10px; border-radius:8px; margin:6px 0 8px; }
+  .loop-box { border:1px solid var(--line); border-radius:12px; background:#fff; padding:14px 12px 12px; margin:14px 0; }
+  .loop-box svg { width:100%; max-width:620px; height:auto; display:block; margin:0 auto; }
+  .loop-legend { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; font-size:.92rem; }
+  .loop-legend div { background:#f8fbf9; border:1px solid var(--line); border-radius:9px; padding:9px 11px; }
+  .loop-legend strong { color:var(--dark); }
   footer { margin-top:2rem; border-top:1px solid var(--line); padding-top:1rem; }
   @media(max-width:700px) {
     body { padding:14px 12px 28px; font-size:.98rem; }
     nav a { flex:1 1 auto; text-align:center; padding:8px 10px; }
     article { padding:14px 12px; }
+    .loop-legend { grid-template-columns:1fr; }
   }
   @media print {
     nav { display:none; }
-    article { break-inside:avoid; }
+    article, .loop-box { break-inside:avoid; }
   }
 </style>
 </head>
@@ -110,6 +116,57 @@
   <div class="banner security">
     <p><strong>⚠ 資安紅線提醒：</strong>全學期嚴禁上傳機敏或公務內部文件、未公開場域位置與實景照片及個人身分資料；一律使用去識別化模擬素材或公開校網資訊。</p>
   </div>
+  <figure class="loop-box" aria-label="18 週課程系統循環圖">
+    <svg viewBox="0 0 540 350" role="img" aria-labelledby="map-loop-title map-loop-desc">
+      <title id="map-loop-title">AI 油門 × 人類煞車 × 縮短延遲：18 週學習循環圖</title>
+      <desc id="map-loop-desc">四階段閉環流程：階段一立規則劃邊界、階段二建存量設煞車、階段三踩油門大放大、階段四縮延遲能交接，並回饋修正源頭規則。</desc>
+      <defs>
+        <marker id="map-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2d6e5d"/>
+        </marker>
+      </defs>
+      <rect x="12" y="16" width="218" height="106" rx="14" fill="#e3eefc" stroke="#3b73b9" stroke-width="2"/>
+      <text x="121" y="48" text-anchor="middle" font-size="19" font-weight="700" fill="#184785">① 立規則・劃邊界</text>
+      <text x="121" y="75" text-anchor="middle" font-size="14" fill="#1f3430">查核卡・生圖破綻・資安紅線</text>
+      <text x="121" y="100" text-anchor="middle" font-size="13" fill="#45645a">W01–W03｜高槓桿源頭</text>
+
+      <rect x="310" y="16" width="218" height="106" rx="14" fill="#e4f5ec" stroke="#006456" stroke-width="2"/>
+      <text x="419" y="48" text-anchor="middle" font-size="19" font-weight="700" fill="#0c5c46">② 建存量・設煞車</text>
+      <text x="419" y="75" text-anchor="middle" font-size="14" fill="#1f3430">來源庫・引文溯源・紅隊拒答</text>
+      <text x="419" y="100" text-anchor="middle" font-size="13" fill="#45645a">W04–W09｜人類煞車（防幻覺）</text>
+
+      <rect x="310" y="226" width="218" height="106" rx="14" fill="#fff6df" stroke="#c87d19" stroke-width="2"/>
+      <text x="419" y="258" text-anchor="middle" font-size="19" font-weight="700" fill="#7a4b00">③ 踩油門・大放大</text>
+      <text x="419" y="285" text-anchor="middle" font-size="14" fill="#1f3430">短片字幕・配樂・互動網頁</text>
+      <text x="419" y="310" text-anchor="middle" font-size="13" fill="#45645a">W10–W14｜AI 放大產出</text>
+
+      <rect x="12" y="226" width="218" height="106" rx="14" fill="#f2ecfb" stroke="#6d3eb5" stroke-width="2"/>
+      <text x="121" y="258" text-anchor="middle" font-size="19" font-weight="700" fill="#5b21b6">④ 縮延遲・能交接</text>
+      <text x="121" y="285" text-anchor="middle" font-size="14" fill="#1f3430">上線盲測・C.txt 改版・審閱</text>
+      <text x="121" y="310" text-anchor="middle" font-size="13" fill="#45645a">W15–W18｜縮短資訊落差</text>
+
+      <line x1="234" y1="69" x2="302" y2="69" stroke="#2d6e5d" stroke-width="2.5" marker-end="url(#map-arrow)"/>
+      <line x1="419" y1="126" x2="419" y2="218" stroke="#2d6e5d" stroke-width="2.5" marker-end="url(#map-arrow)"/>
+      <line x1="306" y1="279" x2="238" y2="279" stroke="#2d6e5d" stroke-width="2.5" marker-end="url(#map-arrow)"/>
+      <line x1="121" y1="222" x2="121" y2="130" stroke="#2d6e5d" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#map-arrow)"/>
+
+      <rect x="373" y="159" width="92" height="26" rx="13" fill="#eaf4ee" stroke="#2d8b70" stroke-width="1.2"/>
+      <text x="419" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c5c46">核對才放大</text>
+
+      <rect x="75" y="159" width="92" height="26" rx="13" fill="#eaf4ee" stroke="#2d8b70" stroke-width="1.2"/>
+      <text x="121" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c5c46">回饋修規則</text>
+
+      <rect x="184" y="144" width="172" height="58" rx="16" fill="#123632"/>
+      <text x="270" y="169" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">AI 油門 × 人類煞車</text>
+      <text x="270" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c5ec8e">每週產出＝下週輸入</text>
+    </svg>
+    <div class="loop-legend">
+      <div><strong>① 立規則（改源頭最省力）</strong>：先定好指令卡與資安邊界，勝過事後逐字擦屁股。</div>
+      <div><strong>② 設煞車（守住可信度）</strong>：用原文引文與紅隊未知拒答，避免錯誤被一路放大。</div>
+      <div><strong>③ 踩油門（善用 AI 放大）</strong>：把已核對的存量資料，一口氣放大成短片與互動網頁。</div>
+      <div><strong>④ 縮延遲（活的維運系統）</strong>：現實規定變了就同步改版、PR 審閱並交接，不讓資訊過期。</div>
+    </div>
+  </figure>
 </header>
 
 <nav aria-label="學習階段">
@@ -124,7 +181,7 @@
 
 <main>
   <section id="stage-1">
-    <h2>階段一：問清楚，再辨識多模態真假 <small>／ 第 1–3 週（Gemini）</small></h2>
+    <h2>階段一・立規則劃邊界：問清楚，再辨識多模態真假 <small>／ 第 1–3 週（Gemini）</small></h2>
 
     <article>
       <div class="links">
@@ -179,7 +236,7 @@
 
   <section id="stage-2">
     <span id="stage-6"></span>
-    <h2>階段二：建立可信知識庫與紅隊拒答 <small>／ 第 4–9 週（NotebookLM ＋ Gemini）</small></h2>
+    <h2>階段二・建存量設煞車：建立可信知識庫與紅隊拒答 <small>／ 第 4–9 週（NotebookLM ＋ Gemini）</small></h2>
 
     <article>
       <div class="links">
@@ -276,7 +333,7 @@
   </section>
 
   <section id="stage-10">
-    <h2>階段三：把可信指南拍成手機好懂的短片 <small>／ 第 10–12 週（Google Vids ＋ Flow Music ＋ 手機剪輯）</small></h2>
+    <h2>階段三・踩油門大放大：把可信指南拍成手機好懂的短片 <small>／ 第 10–12 週（Google Vids ＋ Flow Music ＋ 手機剪輯）</small></h2>
 
     <article>
       <div class="links">
@@ -327,7 +384,7 @@
   </section>
 
   <section id="stage-13">
-    <h2>階段四：指揮 AI 實習工程師蓋網頁、上雲端與維運交接 <small>／ 第 13–18 週（Google Antigravity ＋ GitHub Pages）</small></h2>
+    <h2>階段四・縮延遲能交接：指揮 AI 實習工程師蓋網頁、上雲端與維運交接 <small>／ 第 13–18 週（Google Antigravity ＋ GitHub Pages）</small></h2>
 
     <article class="highlight">
       <div class="links">

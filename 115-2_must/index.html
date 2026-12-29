@@ -68,6 +68,11 @@
   .badge-teacher { background:#e3eefc; color:#184785; border:1px solid #b5cef2; }
   .badge-phone { background:#e4f5ec; color:#0c5c46; border:1px solid #a9d9c2; }
   .metaphor { font-size:.93em; color:var(--muted); background:#f3f8f5; border-radius:8px; padding:6px 9px; margin:6px 0 8px; }
+  .loop-box { border:1px solid var(--line); border-radius:12px; background:#f8fbf9; padding:14px 12px 12px; margin:14px 0; }
+  .loop-box svg { width:100%; max-width:620px; height:auto; display:block; margin:0 auto; }
+  .loop-legend { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; font-size:.93rem; }
+  .loop-legend div { background:#fff; border:1px solid var(--line); border-radius:9px; padding:9px 11px; }
+  .loop-legend strong { color:var(--dark); }
   table { width:100%; border-collapse:collapse; margin:12px 0 16px; font-size:.95rem; }
   caption { text-align:left; font-weight:700; margin-block:6px; }
   th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
@@ -99,7 +104,7 @@
     nav a { flex:1 1 auto; text-align:center; font-size:.94rem; padding:8px 10px; }
     dl.spec { grid-template-columns:1fr; gap:2px; }
     dl.spec dt { margin-top:10px; }
-    .grid-2, .source-grid { grid-template-columns:1fr; }
+    .grid-2, .source-grid, .loop-legend { grid-template-columns:1fr; }
     .chapter-list { columns:1; }
     .schedule thead, .stack-mobile thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
     .schedule, .schedule tbody, .schedule tr, .schedule th, .schedule td,
@@ -189,6 +194,60 @@
 
     <h3>對標並超越吳相勳老師「AI 協作研究」的教學轉化</h3>
     <p>本課以元智大學吳相勳老師課程地圖為基礎標竿，承襲「先想、自己做、請 AI 一起做、自己判斷」與「主張—證據可追溯、未知拒答、AI 協作揭露（必含修改與拒絕紀錄）、知識庫維運交接」的核心精神；並針對大學部跨科系與純手機實作環境升級三大亮點：<strong>① 跨足多模態生圖／生影抓包、② 遊戲化未知拒答紅隊攻防、③ 以 Google Antigravity（AI 實習工程師）把靜態資料變成手機互動指南</strong>。<a href="https://537sonic.cc/share/cm979-ai-collaborative-research-wu/course-map.html">吳老師課程地圖</a>、<a href="https://537sonic.cc/share/cm979-ai-collaborative-research-wu/weekly/2026-10-17-qualitative-coding.html">質性編碼課堂示範</a>、<a href="https://whocare-lab.github.io/animation-lab/toolbox/">石頭哥工具箱</a></p>
+
+    <h3>一圖看懂 18 週學習循環：AI 油門 × 人類煞車 × 縮短延遲</h3>
+    <p>本課不把 16 堂課拆成零散工具課，而是設計成一套會自我修正的閉環系統：<strong>先立規則劃邊界，再用查核煞車守住可信度，才踩 AI 油門放大成短片與互動網頁，最後隨公告變動持續改版縮短資訊延遲</strong>。</p>
+    <figure class="loop-box" aria-label="18 週課程系統循環圖">
+      <svg viewBox="0 0 540 350" role="img" aria-labelledby="home-loop-title home-loop-desc">
+        <title id="home-loop-title">AI 油門 × 人類煞車 × 縮短延遲：18 週學習循環圖</title>
+        <desc id="home-loop-desc">四階段閉環流程：階段一立規則劃邊界、階段二建存量設煞車、階段三踩油門大放大、階段四縮延遲能交接，並回饋修正源頭規則。</desc>
+        <defs>
+          <marker id="home-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2d6e5d"/>
+          </marker>
+        </defs>
+        <rect x="12" y="16" width="218" height="106" rx="14" fill="#e3eefc" stroke="#3b73b9" stroke-width="2"/>
+        <text x="121" y="48" text-anchor="middle" font-size="19" font-weight="700" fill="#184785">① 立規則・劃邊界</text>
+        <text x="121" y="75" text-anchor="middle" font-size="14" fill="#1f3430">查核卡・生圖破綻・資安紅線</text>
+        <text x="121" y="100" text-anchor="middle" font-size="13" fill="#45645a">W01–W03｜高槓桿源頭</text>
+
+        <rect x="310" y="16" width="218" height="106" rx="14" fill="#e4f5ec" stroke="#006456" stroke-width="2"/>
+        <text x="419" y="48" text-anchor="middle" font-size="19" font-weight="700" fill="#0c5c46">② 建存量・設煞車</text>
+        <text x="419" y="75" text-anchor="middle" font-size="14" fill="#1f3430">來源庫・引文溯源・紅隊拒答</text>
+        <text x="419" y="100" text-anchor="middle" font-size="13" fill="#45645a">W04–W09｜人類煞車（防幻覺）</text>
+
+        <rect x="310" y="226" width="218" height="106" rx="14" fill="#fff6df" stroke="#c87d19" stroke-width="2"/>
+        <text x="419" y="258" text-anchor="middle" font-size="19" font-weight="700" fill="#7a4b00">③ 踩油門・大放大</text>
+        <text x="419" y="285" text-anchor="middle" font-size="14" fill="#1f3430">短片字幕・配樂・互動網頁</text>
+        <text x="419" y="310" text-anchor="middle" font-size="13" fill="#45645a">W10–W14｜AI 放大產出</text>
+
+        <rect x="12" y="226" width="218" height="106" rx="14" fill="#f2ecfb" stroke="#6d3eb5" stroke-width="2"/>
+        <text x="121" y="258" text-anchor="middle" font-size="19" font-weight="700" fill="#5b21b6">④ 縮延遲・能交接</text>
+        <text x="121" y="285" text-anchor="middle" font-size="14" fill="#1f3430">上線盲測・C.txt 改版・審閱</text>
+        <text x="121" y="310" text-anchor="middle" font-size="13" fill="#45645a">W15–W18｜縮短資訊落差</text>
+
+        <line x1="234" y1="69" x2="302" y2="69" stroke="#2d6e5d" stroke-width="2.5" marker-end="url(#home-arrow)"/>
+        <line x1="419" y1="126" x2="419" y2="218" stroke="#2d6e5d" stroke-width="2.5" marker-end="url(#home-arrow)"/>
+        <line x1="306" y1="279" x2="238" y2="279" stroke="#2d6e5d" stroke-width="2.5" marker-end="url(#home-arrow)"/>
+        <line x1="121" y1="222" x2="121" y2="130" stroke="#2d6e5d" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#home-arrow)"/>
+
+        <rect x="373" y="159" width="92" height="26" rx="13" fill="#eaf4ee" stroke="#2d8b70" stroke-width="1.2"/>
+        <text x="419" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c5c46">核對才放大</text>
+
+        <rect x="75" y="159" width="92" height="26" rx="13" fill="#eaf4ee" stroke="#2d8b70" stroke-width="1.2"/>
+        <text x="121" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0c5c46">回饋修規則</text>
+
+        <rect x="184" y="144" width="172" height="58" rx="16" fill="#123632"/>
+        <text x="270" y="169" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">AI 油門 × 人類煞車</text>
+        <text x="270" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#c5ec8e">每週產出＝下週輸入</text>
+      </svg>
+      <div class="loop-legend">
+        <div><strong>① 立規則・劃邊界</strong>：與其每次手動修錯字，先改《查核指令卡》與《PM 規格單》才是最省力的高槓桿做法。</div>
+        <div><strong>② 建存量・設煞車</strong>：透過來源筆記本、引文跳轉與紅隊未知拒答，替 AI 裝上防幻覺煞車，不讓錯誤往下游滾雪球。</div>
+        <div><strong>③ 踩油門・大放大</strong>：只在資料核對無誤後，才用 AI 把成果快速放大為 60–90 秒短片、配樂與手機互動指南網頁。</div>
+        <div><strong>④ 縮延遲・能交接</strong>：真實規定一變就啟動改版、標出過期字幕、經 PR 審閱合併並寫下交接驗證，讓指南持續保持新鮮。</div>
+      </div>
+    </figure>
     <a class="top" href="#top">回頁首</a>
   </section>
 
