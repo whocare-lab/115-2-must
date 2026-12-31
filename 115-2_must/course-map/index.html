@@ -9,12 +9,14 @@
   body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; overflow-wrap:anywhere; }
   a { color:var(--accent); text-underline-offset:3px; }
   .wrap { width:min(880px, 100% - 28px); margin-inline:auto; }
-  header { background:var(--surface); border-bottom:1px solid var(--line); padding:14px 0; position:sticky; top:0; z-index:10; }
+  header { background:rgba(6,13,31,0.92); backdrop-filter:blur(12px); border-bottom:1px solid rgba(212,175,122,0.25); padding:10px 0; position:sticky; top:0; z-index:10; }
   .nav-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
-  .back-link { font-weight:700; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
-  .sub-links { display:flex; flex-wrap:wrap; gap:12px; font-size:0.92rem; font-weight:600; }
+  .back-link { font-family:"Noto Serif TC","Songti TC",Georgia,serif; font-weight:700; color:#f3d9ae; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+  .sub-links { display:flex; flex-wrap:wrap; gap:14px; font-size:0.9rem; font-weight:500; }
+  .sub-links a { color:#dbeafe; text-decoration:none; }
+  .sub-links a:hover { color:#f3d9ae; }
   main { padding:28px 0 48px; }
-  h1 { margin:0 0 8px; font-size:clamp(1.6rem,4vw,2.2rem); line-height:1.25; }
+  h1 { margin:0 0 8px; font-family:"Noto Serif TC","Songti TC",Georgia,serif; font-size:clamp(1.7rem,4.2vw,2.4rem); line-height:1.25; }
   .intro { margin:0 0 20px; color:var(--muted); }
   .tip-box { background:var(--accent-soft); border-left:4px solid var(--accent); padding:12px 16px; border-radius:0 10px 10px 0; margin:0 0 22px; font-size:0.92rem; }
   .dl-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
@@ -28,13 +30,14 @@
   footer { border-top:1px solid var(--line); padding:20px 0 36px; font-size:0.86rem; color:var(--muted); }
 
   .map-hero {
-    position:relative; overflow:hidden; padding:44px 0 38px;
+    position:relative; overflow:hidden; padding:48px 0 42px;
     background:radial-gradient(ellipse at 74% 30%, #18325c 0%, #0b1833 52%, #050a18 100%);
-    color:#f4f8ff; border-bottom:1px solid rgba(125,211,252,0.18);
+    color:#f4f8ff; border-bottom:1px solid rgba(212,175,122,0.28);
   }
   #map-whale-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
   .map-hero-inner { position:relative; z-index:2; max-width:58ch; }
-  .map-hero .kicker { margin:0 0 6px; font-size:0.88rem; font-weight:600; color:#7dd3fc; letter-spacing:0.04em; }
+  .map-hero .kicker { display:inline-flex; align-items:center; gap:10px; margin:0 0 10px; font-size:0.84rem; font-weight:600; color:#e2c08d; letter-spacing:0.1em; }
+  .map-hero .kicker::before { content:""; width:22px; height:1px; background:#e2c08d; opacity:0.8; }
   .map-hero h1 { margin:0 0 10px; color:#ffffff; text-shadow:0 2px 18px rgba(5,10,24,0.75); }
   .map-hero .intro { margin:0; color:#dbeafe; text-shadow:0 1px 10px rgba(5,10,24,0.75); }
   table { width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:0.92rem; }
