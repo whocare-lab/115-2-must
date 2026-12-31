@@ -27,23 +27,112 @@
   .btn-primary { display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; text-decoration:none; font-size:0.92rem; }
   footer { border-top:1px solid var(--line); padding:20px 0 36px; font-size:0.86rem; color:var(--muted); }
 
+  .map-hero {
+    position:relative; overflow:hidden; padding:44px 0 38px;
+    background:radial-gradient(ellipse at 74% 30%, #18325c 0%, #0b1833 52%, #050a18 100%);
+    color:#f4f8ff; border-bottom:1px solid rgba(125,211,252,0.18);
+  }
+  #map-whale-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
+  .map-hero-inner { position:relative; z-index:2; max-width:58ch; }
+  .map-hero .kicker { margin:0 0 6px; font-size:0.88rem; font-weight:600; color:#7dd3fc; letter-spacing:0.04em; }
+  .map-hero h1 { margin:0 0 10px; color:#ffffff; text-shadow:0 2px 18px rgba(5,10,24,0.75); }
+  .map-hero .intro { margin:0; color:#dbeafe; text-shadow:0 1px 10px rgba(5,10,24,0.75); }
   table { width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:0.92rem; }
   th,td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
   th { background:var(--accent-soft); color:var(--accent-dark); }
   @media(max-width:600px){ table,thead,tbody,tr,th,td{display:block;width:100%;} thead{display:none;} tr{padding:10px 12px;border-bottom:1px solid var(--line);} td{border:0;padding:2px 0;} }
+  @media print { #map-whale-canvas{display:none!important;} .map-hero{background:#fff!important;color:#111!important;padding:12px 0;} .map-hero h1,.map-hero .intro,.map-hero .kicker{color:#111!important;text-shadow:none!important;} }
 </style>
 </head><body>
 <header><div class="wrap nav-row">
   <a class="back-link" href="../">← 回到課程首頁</a>
   <div class="sub-links"><a href="../downloads/">教材下載中心</a><a href="../workbook/">手機實作手冊</a><a href="../class-demos/">延伸案例</a></div>
 </div></header>
+<section class="map-hero">
+  <canvas id="map-whale-canvas" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="map-hero-inner">
+      <p class="kicker">明新科技大學 · 115 學年度第 2 學期 · 18 週學習航線</p>
+      <h1>18 週課程地圖（總覽）</h1>
+      <p class="intro">從濟州島與澳門旅遊、生活分帳、AI 商業接案到求職作品集，每週成果逐步累積至期末專題。</p>
+    </div>
+  </div>
+</section>
 <main class="wrap">
-  <h1>18 週課程地圖（總覽）</h1>
-  <p class="intro">從濟州島與澳門旅遊、生活分帳、AI 商業接案到求職作品集，每週成果逐步累積至期末專題。</p>
   <table>
     <thead><tr><th>週次</th><th>主題與生活案例</th><th>核心工具</th><th>帶走的成果</th></tr></thead>
     <tbody><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 01 週</td><td><strong>AI 推薦的網紅餐廳真的好吃嗎？</strong><br><span style="font-size:0.86rem;color:var(--muted);">請 Gemini 推薦濟州島特色餐廳，再用 Google Maps 查核營業時間、價格與交通。</span></td><td>Gemini・Google Maps</td><td>一張美食推薦及查證卡。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 02 週</td><td><strong>讓 AI 幫我規劃濟州島四天三夜</strong><br><span style="font-size:0.86rem;color:var(--muted);">分組挑戰小資、網美、美食、親子、豪華、雨天六種玩法，用手機排出四日行程。</span></td><td>Gemini</td><td>一份四日旅遊行程表（平時抽檢①）。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 03 週</td><td><strong>AI 形象照、Q 版公仔與韓文菜單</strong><br><span style="font-size:0.86rem;color:var(--muted);">四選一完成：AI 專業形象照、Q 版公仔、商品圖片，或用 Lens 辨識韓文菜單。</span></td><td>Gemini・Google Lens</td><td>一張 AI 圖片或外語菜單分析作品（平時抽檢②）。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 04 週</td><td><strong>建立自己的旅遊 AI 知識庫</strong><br><span style="font-size:0.86rem;color:var(--muted);">把航班、住宿、交通與景點資料放進 NotebookLM，練習只根據指定資料提問找原文。</span></td><td>NotebookLM</td><td>一份附原文出處的旅遊知識筆記。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 05 週</td><td><strong>AI 說這張機票最便宜，真的嗎？</strong><br><span style="font-size:0.86rem;color:var(--muted);">比較低價不含行李的機票 A 與含行李的機票 B，點回條款原文算出哪張真正划算。</span></td><td>NotebookLM・Gemini</td><td>一張消費比較表（平時抽檢③）。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 06 週</td><td><strong>四個人旅行，怎麼分帳最公平？</strong><br><span style="font-size:0.86rem;color:var(--muted);">四人自由行遇到不同幣別、代墊住宿與個人購物，用手機做出分帳表與雨天備案。</span></td><td>Gemini・Google Sheets</td><td>一份旅遊預算及分帳表（平時抽檢④）。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 07 週</td><td><strong>用 AI 賺第一筆錢：接案報價與成本試算</strong><br><span style="font-size:0.86rem;color:var(--muted);">模擬接案 60 秒影片（報價 3,000、成本 600、製作 6h + 修改 2h），算出實際時薪與合理報價。</span></td><td>Gemini・接案試算工具</td><td>一張模擬接案報價單。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 08 週</td><td><strong>換你當旅遊規劃師：澳門四日遊</strong><br><span style="font-size:0.86rem;color:var(--muted);">整合前七週所學，小組分工完成澳門四天三夜行程、預算、美食、交通與宣傳圖，並輕鬆演練期中考。</span></td><td>Gemini・NotebookLM</td><td>一份澳門旅遊提案。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 09 週</td><td><strong>期中考｜旅遊與消費查核手機實作（佔 25%）</strong><br><span style="font-size:0.86rem;color:var(--muted);">純手機個人實作，以旅遊、消費或生活資訊為案例，檢驗提問、整理、找原文與判斷力。</span></td><td>期中評量</td><td>期中個人實作成果（佔學期成績 25%）。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 10 週</td><td><strong>拍出我的第一支 AI 旅行短片</strong><br><span style="font-size:0.86rem;color:var(--muted);">以澳門四日遊為題，把大三巴、官也街與夜景寫成 60 秒短影音腳本與 4 格分鏡。</span></td><td>Gemini・Flow・Vids</td><td>一份 60 秒短影音分鏡。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 11 週</td><td><strong>幫咖啡店或民宿做一支 Reels</strong><br><span style="font-size:0.86rem;color:var(--muted);">用手機免費剪輯工具加上大字幕與旁白，分組完成 30–45 秒吸睛練習短片。</span></td><td>手機剪輯</td><td>一支有字幕的短影音（平時抽檢⑤）。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 12 週</td><td><strong>我的第一首 AI 原創配樂</strong><br><span style="font-size:0.86rem;color:var(--muted);">練習 AI 原創配樂與商用授權判讀，比較純旁白、輕快配樂、放鬆配樂三種版本。</span></td><td>Flow Music</td><td>完成短片配樂選擇與商用授權說明。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 13 週</td><td><strong>不用寫程式，也能做手機小工具</strong><br><span style="font-size:0.86rem;color:var(--muted);">從旅行分帳、匯率換算、飲料訂購到接案報價，用白話說清楚需求就能生出手機小工具。</span></td><td>AI Studio・Gemini</td><td>一份工具需求說明及手機測試結果。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 14 週</td><td><strong>讓我的作品更漂亮、更好用</strong><br><span style="font-size:0.86rem;color:var(--muted);">交換體驗餐廳海報、商品照、旅遊手冊與小工具，找出字太小或不好按的地方並改善。</span></td><td>跨組手機盲測</td><td>作品改善前後比較（平時抽檢⑥）。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 15 週</td><td><strong>讓別人掃碼看到我的作品</strong><br><span style="font-size:0.86rem;color:var(--muted);">用手機掃 QR Code 測試作品網址、確認權限並分享給同學，不要求操作 Git 指令。</span></td><td>GitHub Pages・Drive</td><td>一個可開啟的作品連結或可分享作品檔案。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 16 週</td><td><strong>客戶突然改需求怎麼辦？</strong><br><span style="font-size:0.86rem;color:var(--muted);">分組扮演客戶與接案者，演練餐廳公休、優惠改期或重新剪輯時如何確認、報價與留版本。</span></td><td>版本管理・溝通演練</td><td>一份作品修改紀錄。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 17 週</td><td><strong>AI 幫我準備求職與個人作品集</strong><br><span style="font-size:0.86rem;color:var(--muted);">挑出整學期最滿意的作品，用 AI 整理成一頁個人作品集、履歷亮點與 1 分鐘自我介紹。</span></td><td>Gemini・Docs・Slides</td><td>個人作品集摘要及一分鐘介紹。</td></tr><tr><td style="font-weight:700;color:var(--accent);white-space:nowrap;">第 18 週</td><td><strong>期末 AI 作品發表（小組 30%＋個人 15%）</strong><br><span style="font-size:0.86rem;color:var(--muted);">自由選題（旅遊手冊、咖啡店／民宿行銷、手機小工具、個人品牌等），直接用手機展示與分享。</span></td><td>期末評量</td><td>期末小組作品（30%）與個人說明（15%）。</td></tr></tbody>
   </table>
 </main>
 <footer><div class="wrap">明新科技大學 · 人工智慧概論與應用（115-2_must）</div></footer>
+<script>
+  (() => {
+    const canvas = document.getElementById('map-whale-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let stars = [], whalePts = [], trail = [], pointerX = 0, pointerY = 0;
+
+    for (let i = 0; i < 600; i++) {
+      const u = Math.pow(Math.random(), 0.92), theta = Math.random() * Math.PI * 2;
+      let ry = u < 0.22 ? 0.145 * Math.pow(Math.sin((u / 0.22) * Math.PI * 0.5), 0.65) : 0.145 * Math.pow(1 - (u - 0.22) / 0.78, 1.35) + 0.012;
+      whalePts.push({ x: (u - 0.48) * 2.0, y: Math.sin(theta) * ry + Math.sin(u * Math.PI) * -0.045, z: Math.cos(theta) * ry * 0.72, u, size: 0.75 + Math.random() * 1.3, alpha: 0.45 + Math.random() * 0.55, hue: Math.random() > 0.25 ? 202 : 178 });
+    }
+    for (let i = 0; i < 90; i++) {
+      const f = Math.random(), side = i % 2 === 0 ? 1 : -0.6;
+      whalePts.push({ x: -0.34 + f * 0.22 + (1 - f) * 0.08 * (Math.random() - 0.5), y: 0.08 + f * 0.22, z: side * (0.07 + f * 0.14), u: 0.32 + f * 0.1, size: 0.7 + Math.random() * 1.1, alpha: 0.5 + Math.random() * 0.5, hue: 196 });
+    }
+    for (let i = 0; i < 105; i++) {
+      const f = Math.random(), lobe = i % 2 === 0 ? 1 : -1;
+      whalePts.push({ x: 0.96 + f * 0.26, y: -0.03 + lobe * Math.sin(f * Math.PI * 0.75) * 0.07 - f * 0.04, z: lobe * (0.03 + f * 0.28), u: 0.96 + f * 0.14, size: 0.75 + Math.random() * 1.2, alpha: 0.55 + Math.random() * 0.45, hue: 192 });
+    }
+
+    const resize = () => {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      W = Math.max(320, Math.round(rect.width)); H = Math.max(180, Math.round(rect.height));
+      canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      stars = Array.from({ length: W < 600 ? 110 : 180 }, () => ({ x: (Math.random() - 0.5) * W * 1.8, y: (Math.random() - 0.5) * H * 1.8, z: Math.random() * 900 + 80, r: 0.5 + Math.random() * 1.3, tw: Math.random() * Math.PI * 2, sp: 0.015 + Math.random() * 0.03 }));
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', e => { pointerX = (e.clientX / window.innerWidth - 0.5) * 16; pointerY = (e.clientY / window.innerHeight - 0.5) * 8; }, { passive: true });
+
+    let t = 0;
+    const render = () => {
+      ctx.clearRect(0, 0, W, H);
+      for (const s of stars) {
+        if (!reduceMotion) { s.z -= 0.42; if (s.z < 60) { s.z = 980; s.x = (Math.random() - 0.5) * W * 1.8; s.y = (Math.random() - 0.5) * H * 1.8; } }
+        s.tw += s.sp;
+        const sc = 400 / s.z, sx = W * 0.5 + (s.x + pointerX * 1.4) * sc, sy = H * 0.5 + (s.y + pointerY * 1.4) * sc;
+        if (sx < -4 || sx > W + 4 || sy < -4 || sy > H + 4) continue;
+        ctx.fillStyle = `rgba(224,242,254,${Math.min(1, (1 - s.z / 1000) * (0.55 + 0.45 * Math.sin(s.tw))).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(sx, sy, Math.max(0.4, s.r * sc * 1.1), 0, Math.PI * 2); ctx.fill();
+      }
+      const ws = W < 600 ? Math.min(W * 0.30, 110) : Math.min(W * 0.16, 170);
+      const cycle = (t * 0.00018) % 1;
+      const bx = W < 600 ? W * (0.86 - cycle * 0.5) : W * (0.88 - cycle * 0.3);
+      const by = (W < 600 ? H * 0.28 : H * 0.50) + Math.sin(t * 0.0014) * 8 + pointerY * 0.35;
+      const yaw = -0.22 + Math.sin(t * 0.0008) * 0.08, pitch = -0.10 + Math.cos(t * 0.0011) * 0.04;
+      const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      for (const p of whalePts) {
+        const py = p.y + Math.sin(t * 0.0032 - p.u * 4.2) * (0.04 + p.u * p.u * 0.14);
+        const rx = p.x * cy - p.z * sy, rz1 = p.x * sy + p.z * cy, ry = py * cp - rz1 * sp, rz = py * sp + rz1 * cp;
+        const persp = 3.2 / (3.2 + rz);
+        ctx.fillStyle = `hsla(${p.hue},92%,86%,${Math.max(0.18, Math.min(1, p.alpha * (0.75 + rz * 0.45))).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(bx + rx * ws * persp, by + ry * ws * persp, p.size * persp * (W < 600 ? 0.8 : 1), 0, Math.PI * 2); ctx.fill();
+      }
+      if (!reduceMotion && Math.random() < 0.4) trail.push({ x: bx + ws * 1.0, y: by + (Math.random() - 0.5) * 14, vx: 0.35 + Math.random() * 0.45, vy: (Math.random() - 0.5) * 0.2, life: 1, r: 0.8 + Math.random() * 1.1 });
+      for (let i = trail.length - 1; i >= 0; i--) {
+        const tr = trail[i]; tr.x += tr.vx; tr.y += tr.vy; tr.life -= 0.016;
+        if (tr.life <= 0) { trail.splice(i, 1); continue; }
+        ctx.fillStyle = `rgba(186,230,253,${(tr.life * 0.55).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r * tr.life, 0, Math.PI * 2); ctx.fill();
+      }
+      if (!reduceMotion) { t += 16; requestAnimationFrame(render); }
+    };
+    render();
+  })();
+</script>
 </body></html>
