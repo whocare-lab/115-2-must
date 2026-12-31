@@ -35,6 +35,7 @@
     color:#f4f8ff; border-bottom:1px solid rgba(212,175,122,0.28);
   }
   #map-whale-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
+  .whale-below { padding-bottom: 190px !important; }
   .map-hero-inner { position:relative; z-index:2; max-width:58ch; }
   .map-hero .kicker { display:inline-flex; align-items:center; gap:10px; margin:0 0 10px; font-size:0.84rem; font-weight:600; color:#e2c08d; letter-spacing:0.1em; }
   .map-hero .kicker::before { content:""; width:22px; height:1px; background:#e2c08d; opacity:0.8; }
@@ -92,7 +93,19 @@
       whalePts.push({ x: 0.96 + f * 0.26, y: -0.03 + lobe * Math.sin(f * Math.PI * 0.75) * 0.07 - f * 0.04, z: lobe * (0.03 + f * 0.28), u: 0.96 + f * 0.14, size: 0.75 + Math.random() * 1.2, alpha: 0.55 + Math.random() * 0.45, hue: 192 });
     }
 
+    // 鯨魚避開文字：右側夠寬就游在文字右邊，否則游在內容下方的空白處
+    const hero = canvas.parentElement, box = hero.querySelector('.map-hero-inner');
+    let spot = { x: 0, y: 0, s: 120, drift: 0 };
+    const place = () => {
+      const h = hero.getBoundingClientRect(), b = box.getBoundingClientRect(), right = b.right - h.left, free = h.width - right, side = free >= 320;
+      hero.classList.toggle('whale-below', !side);
+      const s = side ? Math.min((free - 60) / 2.6, 170) : Math.min(h.width * 0.33, 140);
+      const drift = Math.max(6, Math.min(36, ((side ? free : h.width) - s * 2.4) / 2 - 16));
+      const H2 = hero.getBoundingClientRect().height, bottom = b.bottom - h.top;
+      spot = { x: (side ? right + free / 2 : h.width / 2) - s * 0.13, y: side ? H2 * 0.50 : bottom + (H2 - bottom) * 0.52, s, drift };
+    };
     const resize = () => {
+      place();
       const rect = canvas.parentElement.getBoundingClientRect();
       W = Math.max(320, Math.round(rect.width)); H = Math.max(180, Math.round(rect.height));
       canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -113,10 +126,9 @@
         ctx.fillStyle = `rgba(224,242,254,${Math.min(1, (1 - s.z / 1000) * (0.55 + 0.45 * Math.sin(s.tw))).toFixed(2)})`;
         ctx.beginPath(); ctx.arc(sx, sy, Math.max(0.4, s.r * sc * 1.1), 0, Math.PI * 2); ctx.fill();
       }
-      const ws = W < 600 ? Math.min(W * 0.30, 110) : Math.min(W * 0.16, 170);
-      const cycle = (t * 0.00018) % 1;
-      const bx = W < 600 ? W * (0.86 - cycle * 0.5) : W * (0.88 - cycle * 0.3);
-      const by = (W < 600 ? H * 0.28 : H * 0.50) + Math.sin(t * 0.0014) * 8 + pointerY * 0.35;
+      const ws = spot.s;
+      const bx = spot.x + Math.sin(t * 0.00022) * spot.drift;
+      const by = spot.y + Math.sin(t * 0.0014) * 6 + pointerY * 0.35;
       const yaw = -0.22 + Math.sin(t * 0.0008) * 0.08, pitch = -0.10 + Math.cos(t * 0.0011) * 0.04;
       const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
       for (const p of whalePts) {

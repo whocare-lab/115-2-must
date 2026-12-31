@@ -79,6 +79,7 @@
     display: block;
     pointer-events: none;
   }
+  .whale-below { padding-bottom: 210px !important; }
   .hero-content {
     position: relative;
     z-index: 2;
@@ -1423,7 +1424,19 @@
       }
     };
 
+    // 鯨魚避開文字：右側夠寬就游在文字右邊，否則游在內容下方的空白處
+    const hero = canvas.parentElement, box = hero.querySelector('.hero-content');
+    let spot = { x: 0, y: 0, s: 120, drift: 0 };
+    const place = () => {
+      const h = hero.getBoundingClientRect(), b = box.getBoundingClientRect(), right = b.right - h.left, free = h.width - right, side = free >= 320;
+      hero.classList.toggle('whale-below', !side);
+      const s = side ? Math.min((free - 60) / 2.6, 210) : Math.min(h.width * 0.33, 140);
+      const drift = Math.max(6, Math.min(36, ((side ? free : h.width) - s * 2.4) / 2 - 16));
+      const H2 = hero.getBoundingClientRect().height, bottom = b.bottom - h.top;
+      spot = { x: (side ? right + free / 2 : h.width / 2) - s * 0.13, y: side ? H2 * 0.44 : bottom + (H2 - bottom) * 0.52, s, drift };
+    };
     const resize = () => {
+      place();
       const rect = canvas.parentElement.getBoundingClientRect();
       W = Math.max(320, Math.round(rect.width));
       H = Math.max(260, Math.round(rect.height));
@@ -1477,13 +1490,10 @@
       }
 
       // 2. 發光 3D 粒子鯨魚（在夜空右上方優雅游動）
-      const whaleScale = W < 600 ? Math.min(W * 0.34, 125) : Math.min(W * 0.19, 210);
-      // 緩慢從右側滑向左側再循環
-      const cycle = ((t * 0.00018) % 1);
-      const baseX = W < 600
-        ? W * (0.85 - cycle * 0.55)
-        : W * (0.86 - cycle * 0.32);
-      const baseY = (W < 600 ? H * 0.24 : H * 0.40) + Math.sin(t * 0.0014) * 10 + pointerY * 0.4;
+      const whaleScale = spot.s;
+      // 緩慢來回游動，不會突然跳位
+      const baseX = spot.x + Math.sin(t * 0.00022) * spot.drift;
+      const baseY = spot.y + Math.sin(t * 0.0014) * 8 + pointerY * 0.4;
       const yaw = -0.22 + Math.sin(t * 0.0008) * 0.08;
       const pitch = -0.10 + Math.cos(t * 0.0011) * 0.04;
       const cy = Math.cos(yaw), sy = Math.sin(yaw);
