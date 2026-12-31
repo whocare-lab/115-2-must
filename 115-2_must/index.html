@@ -66,10 +66,13 @@
   .hero {
     position: relative;
     overflow: hidden;
-    padding: 56px 0 44px;
-    background: radial-gradient(ellipse at 74% 26%, #18325c 0%, #0b1833 52%, #050a18 100%);
+    padding: 60px 0 42px;
+    background: radial-gradient(ellipse at 72% 24%, #153159 0%, #09162e 54%, #040915 100%);
     color: #f4f8ff;
     border-bottom: 1px solid rgba(212, 175, 122, 0.28);
+  }
+  @media (max-width: 899px) {
+    .hero { padding: 196px 0 34px; }
   }
   #star-whale-canvas {
     position: absolute;
@@ -191,11 +194,11 @@
     line-height: 1.4;
   }
   @media (max-width: 760px) {
-    .portal-grid { grid-template-columns: 1fr 1fr; }
+    .portal-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+    .portal-card { padding: 11px 12px; min-height: 78px; background: rgba(8, 18, 40, 0.44); }
+    .portal-title { font-size: 0.9rem; }
+    .portal-desc { font-size: 0.74rem; }
     .brand span { display: none; }
-  }
-  @media (max-width: 440px) {
-    .portal-grid { grid-template-columns: 1fr; }
   }
 
   /* Sections */
@@ -1424,16 +1427,23 @@
       }
     };
 
-    // 鯨魚避開文字：右側夠寬就游在文字右邊，否則游在內容下方的空白處
+    // 鯨魚專屬無遮蔽星海舞台：桌機游在右側開放夜空，手機游在標題上方的專屬開放星空，絕不被文字或卡片遮住
     const hero = canvas.parentElement, box = hero.querySelector('.hero-content');
-    let spot = { x: 0, y: 0, s: 120, drift: 0 };
+    let spot = { x: 0, y: 100, s: 120, drift: 24 };
     const place = () => {
-      const h = hero.getBoundingClientRect(), b = box.getBoundingClientRect(), right = b.right - h.left, free = h.width - right, side = free >= 320;
-      hero.classList.toggle('whale-below', !side);
-      const s = side ? Math.min((free - 60) / 2.6, 210) : Math.min(h.width * 0.33, 140);
-      const drift = Math.max(6, Math.min(36, ((side ? free : h.width) - s * 2.4) / 2 - 16));
-      const H2 = hero.getBoundingClientRect().height, bottom = b.bottom - h.top;
-      spot = { x: (side ? right + free / 2 : h.width / 2) - s * 0.13, y: side ? H2 * 0.44 : bottom + (H2 - bottom) * 0.52, s, drift };
+      const h = hero.getBoundingClientRect(), b = box.getBoundingClientRect();
+      const wide = h.width >= 900;
+      if (wide) {
+        const right = b.right - h.left;
+        const free = Math.max(220, h.width - right);
+        const s = Math.min(free * 0.42, 195);
+        const drift = Math.max(12, Math.min(36, free * 0.14));
+        spot = { x: right + free * 0.48, y: Math.min(185, (b.bottom - h.top) * 0.52), s, drift };
+      } else {
+        const s = Math.min(h.width * 0.34, 138);
+        const drift = Math.max(14, Math.min(40, h.width * 0.12));
+        spot = { x: h.width * 0.5, y: 98, s, drift };
+      }
     };
     const resize = () => {
       place();
@@ -1458,11 +1468,11 @@
     const render = () => {
       ctx.clearRect(0, 0, W, H);
 
-      // 柔和星雲光暈
-      const neb = ctx.createRadialGradient(W * 0.74, H * 0.32, 10, W * 0.74, H * 0.32, Math.max(W, H) * 0.55);
-      neb.addColorStop(0, 'rgba(56, 189, 248, 0.14)');
-      neb.addColorStop(0.5, 'rgba(20, 184, 166, 0.06)');
-      neb.addColorStop(1, 'rgba(5, 10, 24, 0)');
+      // 柔和深海星雲光暈
+      const neb = ctx.createRadialGradient(spot.x, spot.y, 12, spot.x, spot.y, Math.max(W, H) * 0.5);
+      neb.addColorStop(0, 'rgba(56, 189, 248, 0.20)');
+      neb.addColorStop(0.45, 'rgba(20, 184, 166, 0.08)');
+      neb.addColorStop(1, 'rgba(4, 9, 21, 0)');
       ctx.fillStyle = neb;
       ctx.fillRect(0, 0, W, H);
 
@@ -1489,24 +1499,34 @@
         ctx.fill();
       }
 
-      // 2. 發光 3D 粒子鯨魚（在夜空右上方優雅游動）
+      // 2. 發光 3D 粒子鯨魚（深海微光模式，絕不被文字遮擋）
       const whaleScale = spot.s;
-      // 緩慢來回游動，不會突然跳位
-      const baseX = spot.x + Math.sin(t * 0.00022) * spot.drift;
-      const baseY = spot.y + Math.sin(t * 0.0014) * 8 + pointerY * 0.4;
+      const baseX = spot.x + Math.sin(t * 0.00028) * spot.drift;
+      const baseY = spot.y + Math.sin(t * 0.0014) * 7 + pointerY * 0.3;
       const yaw = -0.22 + Math.sin(t * 0.0008) * 0.08;
-      const pitch = -0.10 + Math.cos(t * 0.0011) * 0.04;
+      const pitch = -0.08 + Math.cos(t * 0.0011) * 0.04;
       const cy = Math.cos(yaw), sy = Math.sin(yaw);
       const cp = Math.cos(pitch), sp = Math.sin(pitch);
 
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+
+      // 鯨魚身旁柔和星光暈
+      const aura = ctx.createRadialGradient(baseX, baseY, 8, baseX, baseY, whaleScale * 1.15);
+      aura.addColorStop(0, 'rgba(125, 211, 252, 0.22)');
+      aura.addColorStop(0.5, 'rgba(226, 192, 141, 0.08)');
+      aura.addColorStop(1, 'rgba(4, 9, 21, 0)');
+      ctx.fillStyle = aura;
+      ctx.beginPath();
+      ctx.arc(baseX, baseY, whaleScale * 1.15, 0, Math.PI * 2);
+      ctx.fill();
+
       for (const p of whalePts) {
-        // 身體波浪游動（尾巴擺動幅度較大）
         const wave = Math.sin(t * 0.0032 - p.u * 4.2) * (0.04 + p.u * p.u * 0.14);
         const px = p.x;
         const py = p.y + wave;
         const pz = p.z;
 
-        // 3D 旋轉
         const rx = px * cy - pz * sy;
         const rz1 = px * sy + pz * cy;
         const ry = py * cp - rz1 * sp;
@@ -1515,13 +1535,16 @@
         const persp = 3.2 / (3.2 + rz);
         const sx = baseX + rx * whaleScale * persp;
         const sy2 = baseY + ry * whaleScale * persp;
-        const depthAlpha = Math.max(0.18, Math.min(1, p.alpha * (0.75 + rz * 0.45)));
-
-        ctx.fillStyle = `hsla(${p.hue}, 92%, 86%, ${depthAlpha.toFixed(2)})`;
+        const depthAlpha = Math.max(0.28, Math.min(1, p.alpha * (0.85 + rz * 0.45)));
+        const isGold = p.u < 0.18 || (p.u > 0.92 && p.size > 1.4);
+        ctx.fillStyle = isGold
+          ? `hsla(40, 95%, 84%, ${depthAlpha.toFixed(2)})`
+          : `hsla(${p.hue}, 96%, 88%, ${depthAlpha.toFixed(2)})`;
         ctx.beginPath();
-        ctx.arc(sx, sy2, p.size * persp * (W < 600 ? 0.85 : 1.05), 0, Math.PI * 2);
+        ctx.arc(sx, sy2, p.size * persp * (W < 600 ? 0.95 : 1.12), 0, Math.PI * 2);
         ctx.fill();
       }
+      ctx.restore();
 
       // 尾部星塵微光拖尾
       if (!reduceMotion && Math.random() < 0.45) {
