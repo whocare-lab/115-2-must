@@ -56,31 +56,76 @@
   }
   .topnav a:hover { background: var(--accent-soft); color: var(--accent-dark); }
 
-  /* Hero */
-  .hero { padding: 40px 0 34px; border-bottom: 1px solid var(--line); }
-  .hero-grid { display: grid; grid-template-columns: 1fr 240px; gap: 28px; align-items: center; }
-  .kicker { margin: 0 0 8px; font-size: 0.9rem; font-weight: 600; color: var(--accent); }
-  h1 { margin: 0 0 12px; font-size: clamp(1.85rem, 4.5vw, 2.65rem); line-height: 1.22; color: var(--ink); }
-  .lead { margin: 0 0 14px; font-size: 1.05rem; color: var(--ink); max-width: 56ch; }
+  /* Hero - 3D Starry Night Sky & Luminous Whale */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 58px 0 48px;
+    background: radial-gradient(ellipse at 72% 28%, #18325c 0%, #0b1833 52%, #050a18 100%);
+    color: #f4f8ff;
+    border-bottom: 1px solid rgba(125, 211, 252, 0.18);
+  }
+  #star-whale-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 60ch;
+  }
+  .kicker {
+    margin: 0 0 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #7dd3fc;
+    letter-spacing: 0.04em;
+    text-shadow: 0 1px 12px rgba(56, 189, 248, 0.35);
+  }
+  h1 {
+    margin: 0 0 14px;
+    font-size: clamp(1.95rem, 4.8vw, 2.8rem);
+    line-height: 1.22;
+    color: #ffffff;
+    text-shadow: 0 2px 20px rgba(7, 16, 36, 0.75);
+  }
+  .lead {
+    margin: 0 0 16px;
+    font-size: 1.05rem;
+    color: #dbeafe;
+    max-width: 54ch;
+    text-shadow: 0 1px 12px rgba(5, 10, 24, 0.8);
+  }
   .free-banner {
-    margin: 0 0 18px; padding: 10px 14px;
-    background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0;
-    font-size: 0.92rem; color: var(--accent-dark); font-weight: 600;
+    margin: 0 0 22px;
+    padding: 10px 14px;
+    background: rgba(15, 118, 110, 0.28);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(94, 234, 212, 0.35);
+    border-left: 4px solid #5eead4;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.92rem;
+    color: #e6fffa;
+    font-weight: 600;
   }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn-primary {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px;
-    border-radius: 999px; background: var(--accent); color: #ffffff; font-weight: 700; text-decoration: none; font-size: 0.95rem;
+    display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px;
+    border-radius: 999px; background: #14b8a6; color: #042f2e; font-weight: 700; text-decoration: none; font-size: 0.95rem;
+    box-shadow: 0 4px 18px rgba(20, 184, 166, 0.35);
   }
-  .btn-primary:hover { background: var(--accent-dark); color: #ffffff; }
+  .btn-primary:hover { background: #2dd4bf; color: #042f2e; }
   .btn-secondary {
     display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 16px;
-    border-radius: 999px; background: var(--surface); border: 1px solid var(--line-strong);
-    color: var(--ink); font-weight: 600; text-decoration: none; font-size: 0.92rem;
+    border-radius: 999px; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(8px);
+    border: 1px solid rgba(186, 230, 253, 0.35);
+    color: #f0f9ff; font-weight: 600; text-decoration: none; font-size: 0.92rem;
   }
-  .btn-secondary:hover { border-color: var(--accent); color: var(--accent-dark); background: var(--accent-soft); }
-  .hero-art { width: 100%; max-width: 240px; margin-inline: auto; }
-  .hero-art svg { width: 100%; height: auto; display: block; }
+  .btn-secondary:hover { border-color: #7dd3fc; color: #ffffff; background: rgba(30, 58, 138, 0.55); }
 
   /* Sections */
   section { padding: 38px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
@@ -295,9 +340,12 @@
   @media print {
     @page { size: A4 portrait; margin: 12mm; }
     body { background: #ffffff; color: #111111; font-size: 10pt; line-height: 1.5; }
-    .topbar, .hero-actions, .toggle-all-btn, .detail-actions, .pilot-video, .wk-chevron, .toast { display: none !important; }
+    .topbar, .hero-actions, .toggle-all-btn, .detail-actions, .pilot-video, .wk-chevron, .toast, #star-whale-canvas { display: none !important; }
     .wrap { width: 100%; max-width: none; }
-    .hero, section { padding: 10px 0; border-bottom: 1px solid #cccccc; }
+    .hero { background: #ffffff !important; color: #111111 !important; padding: 10px 0; border-bottom: 1px solid #cccccc; }
+    .hero .kicker, .hero h1, .hero .lead, .hero .free-banner { color: #111111 !important; text-shadow: none !important; background: #f4f1eb !important; border-color: #999999 !important; }
+    .hero .kicker, .hero h1, .hero .lead { background: transparent !important; }
+    section { padding: 10px 0; border-bottom: 1px solid #cccccc; }
     details.week-item, .showcase-card, .quick-eval, .callout-amber { break-inside: avoid; page-break-inside: avoid; }
     details.week-item > .week-detail { display: block !important; }
     a { color: #111111; text-decoration: none; }
@@ -320,44 +368,18 @@
 
 <main>
   <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
+    <canvas id="star-whale-canvas" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-content">
         <p class="kicker">明新科技大學 · 115 學年度第 2 學期（擬案）</p>
         <h1>人工智慧概論與應用</h1>
-        <p class="lead">用一支手機，讓生活更方便、旅行更聰明、作品更有價值，甚至為自己創造收入。從濟州島四天三夜行程、韓文菜單翻譯與四人分帳，到餐廳海報、短影音與接案報價，每堂課都帶走一個實用成果。</p>
+        <p class="lead">在浩瀚的 AI 知識星海裡，用一支手機就能啟航——從濟州島四天三夜行程、韓文菜單翻譯與四人分帳，到餐廳海報、短影音與接案報價，每堂課都帶走一個實用成果。</p>
         <p class="free-banner">本課程以智慧型手機及免費工具為主，部分進階功能由教師示範，學生無須額外購買 AI 訂閱。</p>
         <div class="hero-actions">
           <a class="btn-primary" href="#schedule">查看 18 週課程</a>
           <a class="btn-secondary" href="./downloads/115-2_MUST_完整課程大綱.pdf" target="_blank" rel="noopener">下載完整課綱 PDF</a>
           <a class="btn-secondary" href="./downloads/">手機實作教材與下載</a>
         </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 248 196" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="24" width="90" height="118" rx="10" fill="#ffffff" stroke="#cfc8bc" stroke-width="1.5"/>
-          <rect x="20" y="36" width="52" height="14" rx="4" fill="#e9f4f2"/>
-          <text x="46" y="46" text-anchor="middle" font-size="9" font-weight="700" fill="#0b5953">JEJU 4D3N</text>
-          <rect x="20" y="58" width="68" height="4" rx="2" fill="#d9d2c5"/>
-          <rect x="20" y="68" width="56" height="4" rx="2" fill="#e6e1d7"/>
-          <rect x="20" y="82" width="68" height="22" rx="5" fill="#fdf5e6" stroke="#e2b878"/>
-          <text x="54" y="96" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">NT$ 3,000 接案</text>
-          <rect x="20" y="112" width="44" height="4" rx="2" fill="#e6e1d7"/>
-          <text x="55" y="160" text-anchor="middle" font-size="11" fill="#516272">生活靈感與需求</text>
-          <path d="M108 83H134" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>
-          <path d="M128 77L135 83L128 89" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="144" y="14" width="92" height="154" rx="15" fill="#1b2a38"/>
-          <rect x="150" y="24" width="80" height="134" rx="9" fill="#faf8f5"/>
-          <rect x="158" y="34" width="64" height="34" rx="6" fill="#0f766e"/>
-          <circle cx="174" cy="48" r="7" fill="#fdf5e6"/>
-          <path d="M162 62L178 52L192 60L206 48L218 62H162Z" fill="#e9f4f2" opacity="0.85"/>
-          <rect x="158" y="76" width="64" height="20" rx="5" fill="#ffffff" stroke="#e2ddd4"/>
-          <text x="190" y="89" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1b2a38">手冊・短影音</text>
-          <rect x="158" y="102" width="64" height="20" rx="5" fill="#ffffff" stroke="#e2ddd4"/>
-          <text x="190" y="115" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45309">分帳・報價單</text>
-          <rect x="158" y="128" width="64" height="20" rx="10" fill="#0f766e"/>
-          <text x="190" y="141" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ffffff">個人作品集</text>
-          <text x="190" y="184" text-anchor="middle" font-size="11" fill="#0b5953" font-weight="700">一支手機完成</text>
-        </svg>
       </div>
     </div>
   </div>
@@ -1227,6 +1249,211 @@
   };
   [elPrice, elCost, elHours, elRev].forEach(el => { if (el) el.addEventListener('input', updateQuote); });
   if (elPrice) updateQuote();
+
+  // 3D 立體星空與發光粒子鯨魚（頁首 Canvas）
+  (() => {
+    const canvas = document.getElementById('star-whale-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let stars = [], whalePts = [], trail = [];
+    let pointerX = 0, pointerY = 0;
+
+    // 建構 3D 粒子鯨魚（頭朝左，尾朝右，自然水平游動）
+    const buildWhale = () => {
+      whalePts = [];
+      // 1. 鯨魚身體 3D 曲面粒子
+      for (let i = 0; i < 620; i++) {
+        const u = Math.pow(Math.random(), 0.92); // 0=頭頂, 1=尾柄
+        const theta = Math.random() * Math.PI * 2;
+        // 鯨魚輪廓半徑 r(u)
+        let ry, rz;
+        if (u < 0.22) {
+          const t = u / 0.22;
+          ry = 0.145 * Math.pow(Math.sin(t * Math.PI * 0.5), 0.65);
+          rz = ry * 0.72;
+        } else {
+          const t = (u - 0.22) / 0.78;
+          ry = 0.145 * Math.pow(1 - t, 1.35) + 0.012;
+          rz = ry * 0.72;
+        }
+        const x = (u - 0.48) * 2.0; // -0.96 到 +1.04
+        // 背部略拱、腹部平緩
+        const yOffset = Math.sin(u * Math.PI) * -0.045;
+        const y = Math.sin(theta) * ry + yOffset;
+        const z = Math.cos(theta) * rz;
+        whalePts.push({ x, y, z, u, size: 0.75 + Math.random() * 1.35, alpha: 0.45 + Math.random() * 0.55, hue: Math.random() > 0.25 ? 202 : 178 });
+      }
+      // 2. 胸鰭（向下斜後方伸展）
+      for (let i = 0; i < 95; i++) {
+        const f = Math.random();
+        const w = (1 - f) * 0.08 * (Math.random() - 0.5);
+        const side = i % 2 === 0 ? 1 : -0.6;
+        whalePts.push({
+          x: -0.34 + f * 0.22 + w,
+          y: 0.08 + f * 0.22,
+          z: side * (0.07 + f * 0.14),
+          u: 0.32 + f * 0.1,
+          size: 0.7 + Math.random() * 1.1,
+          alpha: 0.5 + Math.random() * 0.5,
+          hue: 196
+        });
+      }
+      // 3. 尾鰭（展開的雙葉星光尾）
+      for (let i = 0; i < 110; i++) {
+        const f = Math.random();
+        const lobe = i % 2 === 0 ? 1 : -1;
+        whalePts.push({
+          x: 0.96 + f * 0.26,
+          y: -0.03 + lobe * Math.sin(f * Math.PI * 0.75) * 0.07 - f * 0.04,
+          z: lobe * (0.03 + f * 0.28),
+          u: 0.96 + f * 0.14,
+          size: 0.75 + Math.random() * 1.25,
+          alpha: 0.55 + Math.random() * 0.45,
+          hue: 192
+        });
+      }
+    };
+
+    const buildStars = () => {
+      stars = [];
+      const count = W < 600 ? 130 : 220;
+      for (let i = 0; i < count; i++) {
+        stars.push({
+          x: (Math.random() - 0.5) * W * 1.8,
+          y: (Math.random() - 0.5) * H * 1.8,
+          z: Math.random() * 900 + 80,
+          r: 0.5 + Math.random() * 1.4,
+          tw: Math.random() * Math.PI * 2,
+          sp: 0.015 + Math.random() * 0.03
+        });
+      }
+    };
+
+    const resize = () => {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      W = Math.max(320, Math.round(rect.width));
+      H = Math.max(260, Math.round(rect.height));
+      canvas.width = W * dpr;
+      canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildStars();
+    };
+
+    buildWhale();
+    resize();
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', e => {
+      pointerX = (e.clientX / window.innerWidth - 0.5) * 18;
+      pointerY = (e.clientY / window.innerHeight - 0.5) * 10;
+    }, { passive: true });
+
+    let t = 0;
+    const render = () => {
+      ctx.clearRect(0, 0, W, H);
+
+      // 柔和星雲光暈
+      const neb = ctx.createRadialGradient(W * 0.74, H * 0.32, 10, W * 0.74, H * 0.32, Math.max(W, H) * 0.55);
+      neb.addColorStop(0, 'rgba(56, 189, 248, 0.14)');
+      neb.addColorStop(0.5, 'rgba(20, 184, 166, 0.06)');
+      neb.addColorStop(1, 'rgba(5, 10, 24, 0)');
+      ctx.fillStyle = neb;
+      ctx.fillRect(0, 0, W, H);
+
+      // 1. 3D 星空投影
+      const fov = 420;
+      for (const s of stars) {
+        if (!reduceMotion) {
+          s.z -= 0.45;
+          if (s.z < 60) {
+            s.z = 980;
+            s.x = (Math.random() - 0.5) * W * 1.8;
+            s.y = (Math.random() - 0.5) * H * 1.8;
+          }
+        }
+        s.tw += s.sp;
+        const scale = fov / s.z;
+        const sx = W * 0.5 + (s.x + pointerX * 1.5) * scale;
+        const sy = H * 0.5 + (s.y + pointerY * 1.5) * scale;
+        if (sx < -4 || sx > W + 4 || sy < -4 || sy > H + 4) continue;
+        const alpha = Math.min(1, (1 - s.z / 1000) * (0.55 + 0.45 * Math.sin(s.tw)));
+        ctx.fillStyle = `rgba(224, 242, 254, ${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, Math.max(0.4, s.r * scale * 1.15), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. 發光 3D 粒子鯨魚（在夜空右上方優雅游動）
+      const whaleScale = W < 600 ? Math.min(W * 0.34, 125) : Math.min(W * 0.19, 210);
+      // 緩慢從右側滑向左側再循環
+      const cycle = ((t * 0.00018) % 1);
+      const baseX = W < 600
+        ? W * (0.85 - cycle * 0.55)
+        : W * (0.86 - cycle * 0.32);
+      const baseY = (W < 600 ? H * 0.24 : H * 0.40) + Math.sin(t * 0.0014) * 10 + pointerY * 0.4;
+      const yaw = -0.22 + Math.sin(t * 0.0008) * 0.08;
+      const pitch = -0.10 + Math.cos(t * 0.0011) * 0.04;
+      const cy = Math.cos(yaw), sy = Math.sin(yaw);
+      const cp = Math.cos(pitch), sp = Math.sin(pitch);
+
+      for (const p of whalePts) {
+        // 身體波浪游動（尾巴擺動幅度較大）
+        const wave = Math.sin(t * 0.0032 - p.u * 4.2) * (0.04 + p.u * p.u * 0.14);
+        const px = p.x;
+        const py = p.y + wave;
+        const pz = p.z;
+
+        // 3D 旋轉
+        const rx = px * cy - pz * sy;
+        const rz1 = px * sy + pz * cy;
+        const ry = py * cp - rz1 * sp;
+        const rz = py * sp + rz1 * cp;
+
+        const persp = 3.2 / (3.2 + rz);
+        const sx = baseX + rx * whaleScale * persp;
+        const sy2 = baseY + ry * whaleScale * persp;
+        const depthAlpha = Math.max(0.18, Math.min(1, p.alpha * (0.75 + rz * 0.45)));
+
+        ctx.fillStyle = `hsla(${p.hue}, 92%, 86%, ${depthAlpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy2, p.size * persp * (W < 600 ? 0.85 : 1.05), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 尾部星塵微光拖尾
+      if (!reduceMotion && Math.random() < 0.45) {
+        trail.push({
+          x: baseX + whaleScale * 1.02,
+          y: baseY + (Math.random() - 0.5) * 18,
+          vx: 0.35 + Math.random() * 0.5,
+          vy: (Math.random() - 0.5) * 0.25,
+          life: 1,
+          r: 0.8 + Math.random() * 1.2
+        });
+      }
+      for (let i = trail.length - 1; i >= 0; i--) {
+        const tr = trail[i];
+        tr.x += tr.vx;
+        tr.y += tr.vy;
+        tr.life -= 0.015;
+        if (tr.life <= 0) { trail.splice(i, 1); continue; }
+        ctx.fillStyle = `rgba(186, 230, 253, ${(tr.life * 0.6).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(tr.x, tr.y, tr.r * tr.life, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (!reduceMotion) {
+        t += 16;
+        requestAnimationFrame(render);
+      }
+    };
+
+    render();
+  })();
 </script>
 </body>
 </html>
