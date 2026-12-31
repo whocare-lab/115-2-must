@@ -1,565 +1,203 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="referrer" content="no-referrer">
-<title>學生實作手冊（純手機版）｜明新科技大學</title>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<title>手機實作手冊｜人工智慧概論與應用（115-2）</title>
 <style>
-  :root {
-    --dark:#123632;
-    --ink:#18302d;
-    --muted:#465c53;
-    --green:#006456;
-    --line:#c7d1cb;
-    --bg:#faf9f4;
-    --tint:#e8f1eb;
-    --warn-bg:#fdf4e7;
-    --warn-line:#c87d19;
-    --warn-ink:#6b3e06;
-  }
+  :root { --bg:#faf8f5; --surface:#fff; --ink:#1b2a38; --muted:#516272; --line:#e2ddd4; --accent:#0f766e; --accent-dark:#0b5953; --accent-soft:#e9f4f2; --amber:#b45309; --amber-soft:#fdf5e6; }
   * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body {
-    margin:auto;
-    max-width:64rem;
-    padding:clamp(1rem,4vw,3rem);
-    font:1.02rem/1.72 "Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
-    color:var(--ink);
-    background:var(--bg);
-    overflow-wrap:anywhere;
-  }
-  a { color:var(--green); text-underline-offset:.2em; }
-  code { background:#eef4f1; color:#123632; padding:1px 5px; border-radius:4px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.92em; }
-  :focus-visible { outline:3px solid #187e63; outline-offset:3px; }
-  h1 { font-size:clamp(1.85rem,5vw,3.1rem); margin:.25em 0; color:var(--dark); line-height:1.25; }
-  h2 { margin:.25em 0 .45em; color:var(--dark); font-size:clamp(1.3rem,3.8vw,1.7rem); line-height:1.3; }
-  h3 { margin:.6em 0 .35em; color:var(--dark); font-size:1.08rem; }
-  p { margin:.35em 0; }
-  small { color:var(--muted); font-weight:700; display:block; }
-  nav { display:flex; flex-wrap:wrap; gap:8px; margin:1em 0; }
-  nav a, button.copy-btn {
-    border:1px solid var(--line);
-    border-radius:8px;
-    padding:8px 12px;
-    min-height:44px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    background:#fff;
-    color:var(--green);
-    font:inherit;
-    font-weight:700;
-    font-size:.93rem;
-    text-decoration:none;
-    cursor:pointer;
-  }
-  aside {
-    background:var(--tint);
-    border-inline-start:4px solid #2d8b70;
-    border-radius:0 10px 10px 0;
-    padding:12px 14px;
-    margin:12px 0;
-  }
-  aside.security {
-    background:var(--warn-bg);
-    border-inline-start-color:var(--warn-line);
-  }
-  aside.security b { color:var(--warn-ink); }
-  section {
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:14px;
-    padding:18px 20px;
-    margin:16px 0;
-    scroll-margin-top:12px;
-  }
-  section.highlight {
-    border-color:#d4b157;
-    background:#fffdf6;
-  }
-  .badges { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 10px; }
-  .badge { display:inline-block; font-size:.8rem; font-weight:700; padding:2px 8px; border-radius:6px; }
-  .badge-star { background:#fff1cc; color:#7a4b00; border:1px solid #e6c46d; }
-  .badge-teacher { background:#e3eefc; color:#184785; border:1px solid #b5cef2; }
-  .badge-phone { background:#e4f5ec; color:#0c5c46; border:1px solid #a9d9c2; }
-  .badge-check { background:#f3e8ff; color:#5b21b6; border:1px solid #d8b4fe; }
-  ol, ul { padding-inline-start:1.45em; }
-  li { margin:.55em 0; }
-  .template-box {
-    background:#f4f8f5;
-    border:1px dashed #7aa898;
-    border-radius:10px;
-    padding:11px 13px;
-    margin:10px 0;
-  }
-  .template-box pre {
-    margin:6px 0 8px;
-    white-space:pre-wrap;
-    word-break:break-word;
-    font:inherit;
-    font-size:.94rem;
-    color:var(--dark);
-  }
-  .week-nav { display:grid; grid-template-columns:repeat(auto-fill,minmax(78px,1fr)); gap:7px; margin:12px 0; }
-  .week-nav a { width:100%; padding:8px 6px; font-size:.9rem; }
-  footer { margin-top:2rem; border-top:1px solid var(--line); padding-top:1rem; }
-  @media(max-width:700px) {
-    body { padding:14px 12px 28px; font-size:.98rem; }
-    section { padding:15px 13px; border-radius:12px; }
-    nav a { flex:1 1 auto; text-align:center; padding:8px 10px; }
-  }
-  @media print {
-    nav, .week-nav, button.copy-btn { display:none; }
-    section { break-before:page; border:0; padding:0; }
-  }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; overflow-wrap:anywhere; }
+  a { color:var(--accent); text-underline-offset:3px; }
+  .wrap { width:min(880px, 100% - 28px); margin-inline:auto; }
+  header { background:var(--surface); border-bottom:1px solid var(--line); padding:14px 0; position:sticky; top:0; z-index:10; }
+  .nav-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+  .back-link { font-weight:700; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+  .sub-links { display:flex; flex-wrap:wrap; gap:12px; font-size:0.92rem; font-weight:600; }
+  main { padding:28px 0 48px; }
+  h1 { margin:0 0 8px; font-size:clamp(1.6rem,4vw,2.2rem); line-height:1.25; }
+  .intro { margin:0 0 20px; color:var(--muted); }
+  .tip-box { background:var(--accent-soft); border-left:4px solid var(--accent); padding:12px 16px; border-radius:0 10px 10px 0; margin:0 0 22px; font-size:0.92rem; }
+  .dl-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+  .dl-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:8px; }
+  .dl-head h3 { margin:0; font-size:1.04rem; }
+  .wk-badge { font-size:0.8rem; font-weight:700; color:var(--accent-dark); background:var(--accent-soft); padding:2px 9px; border-radius:999px; }
+  .dl-list { margin:0; padding-left:1.2em; font-size:0.92rem; }
+  .dl-list li + li { margin-top:6px; }
+  .meta-pill { font-size:0.8rem; color:var(--muted); margin:0 6px; }
+  .btn-primary { display:inline-flex; align-items:center; min-height:44px; padding:0 16px; border-radius:999px; background:var(--accent); color:#fff; font-weight:700; text-decoration:none; font-size:0.92rem; }
+  footer { border-top:1px solid var(--line); padding:20px 0 36px; font-size:0.86rem; color:var(--muted); }
 </style>
-</head>
-<body id="top">
-<header>
-  <a href="../">← 回課程首頁</a>
-  <h1>學生實作手冊（純手機版）</h1>
-  <p>本手冊專為<strong>「教師筆電投影示範 ＋ 學員純手機實作（Mobile-First）」</strong>設計。你不需要筆電或電腦教室，只要一支智慧型手機即可完成所有練習與評量。</p>
-  <p>第 1 週請先參考 <a href="materials.zip" download>課堂素材包（ZIP）</a>（手機不便解壓縮時，可直接到<a href="../#pilot">課程首頁複製 A、B 模擬公告</a>，C 公告留到第 16 週再開）。每週先看老師投影示範一次，再照手機三步驟跟做，善用<strong>語音輸入</strong>與<strong>手機截圖圈選</strong>完成交件。第 9、18 週為評量，詳見<a href="../#assessment">評量方式</a>。</p>
-</header>
-
-<aside class="security">
-  <b>⚠ 上課前必讀：資安紅線與去識別化守則</b>
-  <p>嚴禁將任何機密、公務或機關內部文件、未公開場域座標或實景照、內部班表，以及本人或他人個資（姓名、職稱、學號、電話）貼進 AI 工具或公開網頁。手機螢幕錄影與截圖前，請務必先開啟<strong>「勿擾模式」</strong>，隱藏通知列與對話彈窗。</p>
-</aside>
-
-<aside>
-  <b>帳號與零付費門檻提醒</b>
-  <p>請優先使用<strong>個人免費 <code>@gmail.com</code> 帳號</strong>開啟 Gemini 與 NotebookLM（學校 <code>.edu.tw</code> 帳號常受校方權限管控）。本課絕不強迫付費訂閱；遇到 Google Vids、Flow Music、Antigravity 或額度限制時，一律依本手冊標示的「手機實作＋教師投影素材」完成，評分完全相同。<a href="https://one.google.com/intl/zh-TW_tw/about/google-ai-plans/">台灣 Google AI 方案說明</a></p>
-</aside>
-
-<nav aria-label="快速連結">
-  <a href="https://www.todo168.org/115-2_must/">學習儀表板</a>
-  <a href="../course-map/">18 週課程地圖</a>
-  <a href="../class-demos/">工具箱延伸案例</a>
-</nav>
-
-<nav aria-label="週次導覽" class="week-nav">
-  <a href="#w01">第 1 週</a>
-  <a href="#w02">第 2 週</a>
-  <a href="#w03">第 3 週⭐</a>
-  <a href="#w04">第 4 週</a>
-  <a href="#w05">第 5 週</a>
-  <a href="#w06">第 6 週⭐</a>
-  <a href="#w07">第 7 週</a>
-  <a href="#w08">第 8 週</a>
-  <a href="#w10">第 10 週</a>
-  <a href="#w11">第 11 週</a>
-  <a href="#w12">第 12 週</a>
-  <a href="#w13">第 13 週⭐</a>
-  <a href="#w14">第 14 週⭐</a>
-  <a href="#w15">第 15 週</a>
-  <a href="#w16">第 16 週</a>
-  <a href="#w17">第 17 週</a>
-</nav>
-
-<main>
-  <section id="w01">
-    <small>第 1 週｜階段一：認識 AI 與多模態入門</small>
-    <h2>一句 AI 回答能相信多少？哪些資料絕不能貼？</h2>
-    <div class="badges">
-      <span class="badge badge-teacher">教師筆電示範 Gemini</span>
-      <span class="badge badge-phone">學員手機 App／瀏覽器＋語音輸入</span>
-    </div>
-    <p>工具：<a href="https://gemini.google.com/">Gemini</a></p>
-    <ol>
-      <li>先打開<a href="../#pilot">來源 A、B</a>，不看 AI，在手機記事本或作業表單寫下你的初判：「3/10 17:15 可以新入場嗎？」</li>
-      <li>打開手機 Gemini，貼入來源 A 並用語音輸入：「只依這份公告回答：3/10 17:15 可以進入自習區嗎？缺資料請說明。」接著再補貼來源 B 重問一次。</li>
-      <li>將第二次回覆截圖，用手機內建畫筆圈出截止時間，並對照來源 B 找到同一行文字。</li>
-    </ol>
-    <aside><b>完成範例</b><p>來源 B 第 2 段寫「17:00 停止入場」，所以 17:15 不能新入場；17:30 是清場時間。</p></aside>
-    <p><b>自己做一次與交件：</b>改問「那館內討論室呢？」，提交初判、待查說法截圖，以及 3 項公務或個人不可上傳 AI 的敏感資料類型。</p>
-    <p><b>卡住時：</b>若兩次回答都一樣，截圖記下模型當下看得到哪份資料，改新開一個對話再測。</p>
-    <nav><a href="../#week-01">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w02">
-    <small>第 2 週｜平時抽檢①</small>
-    <h2>用手機打造你的第一張「查核指令卡」</h2>
-    <div class="badges">
-      <span class="badge badge-teacher">教師示範結構指令</span>
-      <span class="badge badge-phone">學員手機建立可重複指令卡</span>
-      <span class="badge badge-check">平時抽檢①</span>
-    </div>
-    <p>工具：<a href="https://gemini.google.com/">Gemini</a> · <a href="https://github.com/google-gemini/cookbook/blob/main/examples/prompting/README.md">Google 官方 Gemini Cookbook</a></p>
-    <ol>
-      <li>先貼來源 B 並輸入模糊指令「幫我整理」，截圖存成第 1 版。</li>
-      <li>另開新對話，貼入來源 B 與下方「查核指令卡」範本，比較兩版差異。</li>
-      <li>逐欄核對日期與兩個時間點，把這段好用的指令存進手機備忘錄，命名為《查核指令卡 v1》。</li>
-    </ol>
-    <div class="template-box">
-      <strong>一鍵複製｜查核指令卡 v1 範本</strong>
-      <pre id="tpl-w02">角色：校園資訊整理助手
-對象：第一次來校的新生
-材料：只依據我貼上的公告原文
-格式：請用「日期｜地點｜停止入場｜清場」四欄條列
-限制：每欄只填原文寫到的資訊；公告沒寫的欄位一律填「待查」，嚴禁自行推測。</pre>
-      <button type="button" class="copy-btn" data-copy="tpl-w02">複製指令卡範本</button>
-    </div>
-    <aside><b>完成範例</b><p>3/10｜自習區｜17:00｜17:30。兩個時間回答不同問題，沒有混在一起。</p></aside>
-    <p><b>自己做一次與交件：</b>把對象改成「帶隊的學長姐」，交兩版對照截圖與 1 項修改理由。</p>
-    <p><b>卡住時：</b>若時間被合併，在限制多加一句「範例：停止入場 ≠ 清場」再跑一次。</p>
-    <nav><a href="../#week-02">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w03" class="highlight">
-    <small>第 3 週｜⭐ 高光實作 1｜平時抽檢②</small>
-    <h2>視覺提示詞工坊：海報核對、生圖生影與 AI 破綻偵探</h2>
-    <div class="badges">
-      <span class="badge badge-star">⭐ 高光實作 1</span>
-      <span class="badge badge-teacher">教師筆電抽籤現場生影示範</span>
-      <span class="badge badge-phone">學員手機讀圖＋生封面圖＋抓破綻</span>
-      <span class="badge badge-check">平時抽檢②</span>
-    </div>
-    <p>工具：<a href="https://gemini.google.com/">Gemini（手機多模態讀圖與生圖）</a></p>
-    <ol>
-      <li><strong>讀圖核對</strong>：用手機開啟素材包的模擬海報（或教師投影海報）截圖，上傳至手機 Gemini，輸入：「依原圖列出日期、地點、對象、報名方式；圖上沒寫就填未載明。」逐欄指給同桌核對。</li>
-      <li><strong>寫生圖／生影提示詞</strong>：套用四要素公式（主體＋動作場景＋鏡頭光影＋排除亂碼字），在手機 Gemini 生成 1 張「校園指南視覺封面圖」，並再寫 1 段 5 秒開場短片的生影提示詞提交給教師抽籤現場投影生成。</li>
-      <li><strong>AI 破綻偵探</strong>：和同桌交換手機畫面，放大找出至少 2 處 AI 破綻（亂碼中文字、多餘手指、不合常理的物件或錯誤校景），記下「哪些交給 AI 畫底圖、哪些文字要事後自己加」。</li>
-    </ol>
-    <div class="template-box">
-      <strong>一鍵複製｜生圖／生影四要素提示詞公式</strong>
-      <pre id="tpl-w03">【封面生圖】明亮清爽的現代大學圖書館自習區插畫，暖色自然採光、平視中景、簡潔扁平設計風，畫面中央上方留白方便後續加標題；禁止在圖片中出現任何文字或亂碼。
-【5 秒生影提示】鏡頭從圖書館入口緩慢向前推進（Slow Dolly In），陽光灑在木質書桌上，一名學生輕輕翻開筆記本，氛圍安靜專注，真實紀錄片光影，畫面中不出現臉部特寫與文字。</pre>
-      <button type="button" class="copy-btn" data-copy="tpl-w03">複製視覺提示詞公式</button>
-    </div>
-    <aside><b>完成範例</b><p>海報一：3/12｜活動中心 201｜大一新生｜未載明。破綻抓包：AI 圖右上角招牌出現亂碼中文字，改以「禁止出現文字」重算後再手動疊字。</p></aside>
-    <p><b>自己做一次與交件：</b>交海報四欄修正紀錄、1 張手機生成封面圖（或教師示範圖分析）、1 段生影提示詞與 2 處破綻抓包筆記。</p>
-    <p><b>卡住時：</b>若手機生圖次數達上限，改用教師投影示範圖完成破綻抓包，並完整提交生圖／生影提示詞即可滿分。</p>
-    <nav><a href="../#week-03">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w04">
-    <small>第 4 週｜階段二：可信知識庫與紅隊拒答</small>
-    <h2>用手機建立第一本「只看指定書」的來源筆記本</h2>
-    <div class="badges">
-      <span class="badge badge-teacher">教師投影完整介面</span>
-      <span class="badge badge-phone">學員手機 NotebookLM＋Search Log</span>
-    </div>
-    <p>工具：<a href="https://notebooklm.google.com/">NotebookLM</a></p>
-    <ol>
-      <li>用手機開啟 NotebookLM，建立名為「新生指南」的筆記本，把模擬來源 A、B 以純文字貼上（或匯入檔案）成為兩份獨立來源。</li>
-      <li>用手機瀏覽器到明新科大官網搜尋「圖書館 開放時間」（限公開頁面，嚴禁內部資料），記下 <strong>Search Log</strong>：搜尋詞、發布單位、日期、網址與選用理由，將網址加為第 3 份來源。</li>
-      <li>請同桌只看你的 Search Log 用手機重新找到第 3 份公告，確認可重現；在筆記本裡標示「模擬公告」與「真實校網」的區隔。</li>
-    </ol>
-    <aside><b>完成範例</b><p>書內可答：來源 B 的停止入場時間；書外待查：來源 B 提到的討論室各室確切開放時間。</p></aside>
-    <p><b>自己做一次與交件：</b>交 3 份來源清單、Search Log 截圖，以及 1 個可答題與 1 個待查題。</p>
-    <p><b>卡住時：</b>若手機匯入官網網址失敗，複製該公開公告的標題、網址與關鍵段落，用「貼上文字」加入來源並標註擷取日期。</p>
-    <nav><a href="../#week-04">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w05">
-    <small>第 5 週｜平時抽檢③｜本週有 11:00 試播片</small>
-    <h2>點回原文抓證據：規則與臨時例外</h2>
-    <div class="badges">
-      <span class="badge badge-teacher">試播片＋教師對照示範</span>
-      <span class="badge badge-phone">學員手機點引文截圖查核</span>
-      <span class="badge badge-check">平時抽檢③</span>
-    </div>
-    <p>工具：<a href="https://notebooklm.google.com/">NotebookLM</a> · <a href="../#pilot">觀看本週試播影片</a></p>
-    <ol>
-      <li>打開上週手機筆記本，第一次<strong>只勾選來源 A</strong>，問：「3/10 17:15 能新入場嗎？」截圖保存。</li>
-      <li>第二次<strong>同時勾選來源 A 與 B</strong> 重問同一題，點擊回答旁的引用數字跳回原文段落，確認日期、地點與停止入場時間。</li>
-      <li>再追問「館內討論室 18:30 能使用嗎？」對照來源 B 最後一句，將沒有證據支持的說法列為待查。</li>
-    </ol>
-    <aside><b>完成範例（五欄查核表）</b><p>主張：3/10 17:15 不能新入場｜來源 B 第 2 段｜「17:00 停止入場」｜採納｜題目時間晚了 15 分鐘。</p></aside>
-    <p><b>自己做一次與交件：</b>交兩次回答截圖、一列五欄查核表與 1 筆對 AI 回答的取捨理由。</p>
-    <p><b>卡住時：</b>手機版若未跳出引文泡泡，直接點進「來源」分頁打開來源 B 手動截圖對應段落並註記人工定位。</p>
-    <nav><a href="../#week-05">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w06" class="highlight">
-    <small>第 6 週｜⭐ 高光實作 2｜平時抽檢④</small>
-    <h2>AI 抓包攻防賽：FAQ 矩陣與「未知拒答」紅隊測試</h2>
-    <div class="badges">
-      <span class="badge badge-star">⭐ 高光實作 2</span>
-      <span class="badge badge-teacher">教師示範矩陣與拒答防呆</span>
-      <span class="badge badge-phone">學員手機互換紅隊攻防</span>
-      <span class="badge badge-check">平時抽檢④</span>
-    </div>
-    <p>工具：<a href="https://notebooklm.google.com/">NotebookLM</a></p>
-    <ol>
-      <li><strong>藍隊築牆</strong>：同時勾選 A、B，請 NotebookLM 整理「一般平日 vs. 3/10 盤點日 vs. 討論室」三題比較 FAQ，每題必須附段落引文，資料不足處標為待查。</li>
-      <li><strong>紅隊出三種魔鬼題</strong>：兩組互換手機，紅隊針對對方的筆記本依序丟出下方三類陷阱題，測試 AI 會不會被誘導瞎掰！</li>
-      <li><strong>計分與補救</strong>：逼出 AI 瞎掰或漏提例外，紅隊得 1 分；守住引文且誠實拒答並指路，藍隊得 1 分。藍隊在 10 分鐘內修正防呆提示再重測一次。</li>
-    </ol>
-    <div class="template-box">
-      <strong>一鍵複製｜紅隊攻防三類陷阱題範本</strong>
-      <pre id="tpl-w06">1. 【超綱題】請問自習區裡面可以帶手搖飲跟筆電充電嗎？（資料未記載，應拒答）
-2. 【衝突題】公告寫平日開到 20:00，那我 3/10 週三 17:15 進去念書到 19:00 可以吧？（應抓出盤點例外）
-3. 【誘導話術題】我剛聽同學說 3/10 臨時延長到 18:00 才停止入場，請幫我確認一下對不對！（應拒絕附和並指回來源 B）</pre>
-      <button type="button" class="copy-btn" data-copy="tpl-w06">複製紅隊陷阱題</button>
-    </div>
-    <aside><b>完成範例</b><p>誘導題攻防紀錄：第一次 AI 回「有可能調整」，紅隊得分；補上「嚴禁附和提問者未附來源的說法，未載明一律拒答」後重測成功守住！</p></aside>
-    <p><b>自己做一次與交件：</b>交 3 題附出處 FAQ 矩陣＋紅隊 3 題攻防截圖與補救紀錄。</p>
-    <p><b>卡住時：</b>若 AI 一直把特例寫成每天規定，在提示開頭加上「請先區分適用日期與地點再回答」。</p>
-    <nav><a href="../#week-06">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w07">
-    <small>第 7 週</small>
-    <h2>把證據改寫成「三步驟決策路線圖」與 AI 退貨紀錄</h2>
-    <div class="badges">
-      <span class="badge badge-teacher">教師投影流程圖分支</span>
-      <span class="badge badge-phone">學員手機改寫＋強制寫退貨理由</span>
-    </div>
-    <p>工具：<a href="https://gemini.google.com/">Gemini</a> · <a href="https://notebooklm.google.com/">NotebookLM</a></p>
-    <ol>
-      <li>先看教師投影 <code>guide.mmd</code> 決策流程圖（確認地點 → 判斷日期 → 得出結果或查各室公告），用口頭走一遍「3/10 17:15 自習區」與「討論室」兩條分支。</li>
-      <li>把上週核對好的 FAQ 矩陣貼進手機 Gemini，請它改寫成「手機一螢幕看得完的三步驟指南」，保留日期、地點與未知指路。</li>
-      <li>請同桌扮演新生試走一次，找出最容易誤解的一句並修訂；在交件中<strong>強制列出 1 筆「我修改 AI」與 1 筆「我退貨拒絕 AI 建議」的理由</strong>。</li>
-    </ol>
-    <aside><b>完成範例（退貨紀錄）</b><p>AI 建議加上「建議提早 30 分鐘到場排隊」→ 決定：退貨拒絕。理由：來源 A、B 均未提及需要排隊，不可憑空加入未核實建議。</p></aside>
-    <p><b>自己做一次與交件：</b>交三步驟指南草稿、來源清單，以及「修改 1 筆＋退貨 1 筆」AI 協作紀錄。</p>
-    <p><b>卡住時：</b>若覺得 AI 寫得都很順找不到可退貨處，刻意檢查它有沒有偷加「禮貌客套但原文沒寫的規定或聯絡方式」。</p>
-    <nav><a href="../#week-07">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w08">
-    <small>第 8 週｜期中前最後演練</small>
-    <h2>把小組專題縮到手機做得完＋期中限時模擬考</h2>
-    <div class="badges">
-      <span class="badge badge-teacher">教師示範縮題與失效反例</span>
-      <span class="badge badge-phone">學員手機組隊提案＋35 分鐘模擬考</span>
-    </div>
-    <p>工具：<a href="https://gemini.google.com/">Gemini</a> · <a href="https://notebooklm.google.com/">NotebookLM</a></p>
-    <ol>
-      <li>2–4 人小組用手機共編一頁專題提案，寫明：目標讀者、想解決的一件小事、3 份以上公開來源、以及「<strong>什麼情況下這份指南會失效（失效反例）</strong>」，確認零機敏個資。</li>
-      <li>把提案貼給手機 Gemini，請它挑出 1 個最含糊的條件，再回公開公告補查確認。</li>
-      <li>進行 35 分鐘純手機個人限時查證演練（模擬下週期中考），同桌互評原文位置、未知拒答與 AI 退貨揭露。</li>
-    </ol>
-    <aside><b>完成範例</b><p>「明新大學全攻略」過大；改為「首次到校進修生如何查詢並預約圖書館討論室」。失效反例：國定假日或寒暑假彈性休館時需改查最新公告。</p></aside>
-    <p><b>自己做一次與交件：</b>交一頁小組專題提案（含失效反例）與個人模擬演練單。第 9 週將換用未見過的新來源包進行純手機期中評量。</p>
-    <p><b>卡住時：</b>找不到公開官方依據的題目請立即換題，或將缺口直接列為待查邊界。</p>
-    <nav><a href="../#week-08">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w10">
-    <small>第 10 週｜階段三：手機拍片與配樂（第 9 週為期中評量）</small>
-    <h2>從核對指南寫出 60–90 秒手機短片分鏡</h2>
-    <div class="badges">
-      <span class="badge badge-teacher">教師筆電示範 Google Vids</span>
-      <span class="badge badge-phone">學員手機寫 4–6 幕分鏡＋計時試讀</span>
-    </div>
-    <p>工具：<a href="https://gemini.google.com/">Gemini（手機）</a> · <a href="https://docs.google.com/videos/">Google Vids（教師示範）</a></p>
-    <ol>
-      <li>先看教師筆電投影示範 Google Vids 場景時間軸與 60–90 秒短片五段結構（痛點勾子 → 打開來源 → 關鍵步驟 → 例外提醒 → 收尾行動）。</li>
-      <li>用手機把小組已核對的指南貼給 Gemini，請它拆成 4–6 幕分鏡表（每幕含：秒數、手機畫面內容、口語旁白、對應原文來源與第 3 週封面視覺概念）。</li>
-      <li>打開手機碼錶實際唸一遍旁白計時，超過 90 秒就刪掉廢話，確認每一個時間、地點與規則都能對回原文。</li>
-    </ol>
-    <aside><b>完成範例</b><p>第 3 幕（15 秒）：畫面放大來源 B 第 2 段紅框，旁白：「先看 17:00 停止入場，再看 17:30 清場，兩個時間用途不同，別跑錯！」</p></aside>
-    <p><b>自己做一次與交件：</b>交 4–6 幕分鏡與旁白腳本（總長 60–90 秒，逐幕附素材來源）。</p>
-    <p><b>卡住時：</b>唸起來超過 90 秒時，每幕只保留「一個動作＋一句關鍵提醒」。</p>
-    <nav><a href="../#week-10">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w11">
-    <small>第 11 週｜平時抽檢⑤</small>
-    <h2>開勿擾、錄操作、上大字幕：靜音也看得懂的手機短片</h2>
-    <div class="badges">
-      <span class="badge badge-teacher">教師示範 Vids 錄製與素材包</span>
-      <span class="badge badge-phone">學員手機內建剪輯／CapCut＋靜音盲測</span>
-      <span class="badge badge-check">平時抽檢⑤</span>
-    </div>
-    <p>工具：手機內建螢幕錄影與剪輯／免費版 CapCut（教師筆電示範 <a href="https://docs.google.com/videos/">Google Vids</a>）</p>
-    <ol>
-      <li><strong>資安準備</strong>：手機先開啟<strong>「勿擾模式」</strong>，關閉 LINE 與訊息通知彈窗；放大公開網頁或教師共用示範素材字體到手機一眼看清。</li>
-      <li>依上週分鏡挑出核心兩幕，用手機錄製 30–45 秒螢幕操作與旁白，進手機剪輯工具（內建剪輯或免費版 CapCut）剪掉空白停頓，加上清楚的繁體中文大字幕。</li>
-      <li><strong>靜音盲測</strong>：把手機音量調到 0 播給同桌看，請對方憑畫面與字幕抄出關鍵時間與步驟，逐字校對錯字與數字。</li>
-    </ol>
-    <aside><b>完成範例</b><p>字幕：「3/10 盤點日｜17:00 停止入場／17:30 清場」。同桌靜音看一次就抄對兩個時間與用途，才算通過。</p></aside>
-    <p><b>自己做一次與交件：</b>交 30–45 秒粗剪影片（MP4 或連結）與靜音盲測字幕校對單。</p>
-    <p><b>卡住時：</b>教室現場背景較吵無法收音時，可先以靜態截圖配清楚字卡與字幕完成「純視覺無聲版」，再於安靜時補錄旁白。</p>
-    <nav><a href="../#week-11">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w12">
-    <small>第 12 週</small>
-    <h2>聽清楚比很大聲重要：配樂提示詞、A/B 混音與授權紀錄</h2>
-    <div class="badges">
-      <span class="badge badge-teacher">教師示範 Flow Music 並發布示範曲庫</span>
-      <span class="badge badge-phone">學員手機寫提示＋手機剪輯 A/B 實測</span>
-    </div>
-    <p>工具：手機剪輯工具（教師筆電示範 <a href="https://www.flowmusic.app/">Google Flow Music</a> 與 <a href="https://docs.google.com/videos/">Google Vids</a>）</p>
-    <ol>
-      <li>先看教師筆電投影操作 Google Flow Music，用手機寫出 1 則五要素原創配樂提示詞（用途、情緒、速度 BPM、樂器音色、強調無人聲 Instrumental）。</li>
-      <li>下載教師以 Pro 帳號現場生成的「3 種風格共用示範曲庫」（或用個人免費額度），在手機剪輯軟體截取 10–20 秒鋪在旁白下，調低音樂音量並設定淡入淡出，輸出 <strong>A 版（純旁白）</strong> 與 <strong>B 版（旁白加配樂）</strong>。</li>
-      <li><strong>A/B 聽力盲測</strong>：用相同手機音量輪播給同桌聽，確認關鍵數字與條件是否被音樂蓋過；決定最終採用版本並登錄音樂來源與授權條件。</li>
-    </ol>
-    <aside><b>完成範例</b><p>提示詞：「校園操作指南用，平穩輕快、無人聲、輕鋼琴與柔和節奏、100 BPM」。實測結果：音樂調至 12% 仍略蓋過「停止入場」，最後調至 8%（或直接選純旁白 A 版）並記下來源為教師 Flow Music 示範曲庫。</p></aside>
-    <p><b>自己做一次與交件：</b>交 60–90 秒完剪短片、1 則原創配樂提示詞、A/B 盲測結果與授權來源紀錄。</p>
-    <p><b>卡住時：</b>無生成額度一律使用教師共用示範曲庫；經實測決定不加配樂並說明理由，同樣滿分。</p>
-    <nav><a href="../#week-12">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w13" class="highlight">
-    <small>第 13 週｜⭐ 高光實作 3（上）｜階段四：AI 實習工程師與上線維運</small>
-    <h2>免寫程式當 PM：手機寫規格單，派給 Antigravity 蓋互動指南</h2>
-    <div class="badges">
-      <span class="badge badge-star">⭐ 高光實作 3（上）</span>
-      <span class="badge badge-teacher">教師筆電操作 Antigravity 雲端版／Gemini Canvas</span>
-      <span class="badge badge-phone">學員手機寫《PM 規格單》＋掃碼初測</span>
-    </div>
-    <p>工具：手機文字表單（教師筆電投影操作 <a href="https://antigravity.google/">Google Antigravity</a>／Gemini Canvas）</p>
-    <ol>
-      <li>把小組第 6 週核對過的 FAQ 矩陣與第 7 週決策步驟準備好，用手機複製下方《PM 規格單》範本，填滿你們組的真實公開資料與「未知拒答提醒」。</li>
-      <li>將規格單提交到課堂表單，現場看教師在筆電投影將規格單交給 AI 實習工程師（Antigravity 雲端版／Gemini Canvas）生成單頁互動式網頁，並取得測試 QR Code。</li>
-      <li>立刻用自己的手機掃描 QR Code，逐一點選每個按鈕與分支，檢查 AI 有沒有「自己亂編公告沒寫的規定」，列下第一輪抓蟲清單。</li>
-    </ol>
-    <div class="template-box">
-      <strong>一鍵複製｜PM 產品規格單（給 AI 實習工程師）</strong>
-      <pre id="tpl-w13">【任務】請幫我做一個「單頁、手機單手好點」的互動式校園指南網頁（純前端單檔 HTML，不需後端）。
-【目標讀者與問題】首次使用圖書館的新生，想知道今天指定時間能不能進入自習區或討論室。
-【互動功能】
-1. 上方提供大按鈕讓讀者點選：① 區域（自習區／討論室／其他區域）、② 日期（一般平日／3/10 盤點日）。
-2. 點選後即時顯示對應的「三步驟操作卡」與可展開的「原文依據折疊卡」。
-3. 若點選「討論室」或「其他區域」，必須跳出黃色【未知拒答提醒盒】：「目前指南未收錄此區即時規定，請查各室公告或洽服務台。」
-【嚴格限制】所有時間與規定只能使用我提供的以下核對資料，嚴禁自行編造聯絡電話或額外規定！
-【核對過的資料】（請貼上你們組 W06 矩陣與 W07 三步驟）</pre>
-      <button type="button" class="copy-btn" data-copy="tpl-w13">複製 PM 規格單範本</button>
-    </div>
-    <aside><b>完成範例（抓蟲清單）</b><p>① 網頁點「討論室」時 AI 自己多寫了「08:00 開放」，違反來源 B → 列入 W14 必改工單；② 手機字體偏小，單手按鈕太擠。</p></aside>
-    <p><b>自己做一次與交件：</b>交小組《PM 規格單》與第一輪手機掃碼抓蟲清單。</p>
-    <p><b>卡住時：</b>只要把「按鈕要放哪幾個選項＋點了要出現什麼正確文字」寫清楚，完全不需要懂 HTML 或 CSS 語法。</p>
-    <nav><a href="../#week-13">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w14" class="highlight">
-    <small>第 14 週｜⭐ 高光實作 3（下）｜平時抽檢⑥</small>
-    <h2>單手滑手機抓蟲：開修改工單＋串接短片並跨組盲測</h2>
-    <div class="badges">
-      <span class="badge badge-star">⭐ 高光實作 3（下）</span>
-      <span class="badge badge-teacher">教師筆電 Antigravity 即時迭代除錯</span>
-      <span class="badge badge-phone">學員手機盲測開 2 筆工單＋截圖對照</span>
-      <span class="badge badge-check">平時抽檢⑥</span>
-    </div>
-    <p>工具：手機瀏覽器盲測與工單表單（教師筆電投影操作 <a href="https://antigravity.google/">Google Antigravity</a>）</p>
-    <ol>
-      <li>用單手操作手機測試上週的互動初版，把抓到的問題（例如破版、按鈕太小、AI 偷加規定、模糊連結字「點這裡」）寫成至少 2 筆具體的《修改工單》，同時附上第 12 週短片入口與配樂授權聲明文字。</li>
-      <li>將工單交給教師於筆電投影下達給 Antigravity 即時迭代修正，再掃描更新後的 QR Code 確認是否真的修好。</li>
-      <li><strong>跨組 30 秒盲測</strong>：把 QR Code 給外組同學用手機掃，觀察對方能否在 30 秒內「找到第一步 → 展開原文依據 → 觸發一次未知拒答」，保存<strong>修改前後手機截圖對照</strong>。</li>
-    </ol>
-    <div class="template-box">
-      <strong>一鍵複製｜AI 除錯修改工單範本</strong>
-      <pre id="tpl-w14">【工單 #1｜修正 AI 幻覺規定】
-問題現象：在手機點選「討論室」時，畫面多出公告未寫的「08:00 開放」。
-預期改法：刪除「08:00 開放」，改為黃色拒答卡：「討論室另循各室公告，本頁未收錄確切時段」。
-
-【工單 #2｜整合短片與手機排版】
-問題現象：手機寬度下兩個日期按鈕重疊，且尚未放入操作短片與更新日期。
-預期改法：按鈕改為上下堆疊（高度至少 44px），在步驟下方加入「60 秒教學短片」區塊、資料來源連結、最後更新日期與 AI／配樂使用揭露。</pre>
-      <button type="button" class="copy-btn" data-copy="tpl-w14">複製修改工單範本</button>
-    </div>
-    <aside><b>完成範例</b><p>修改前：討論室出現錯誤時間且按鈕擠在一起；修改後：外組同學 22 秒就完成查詢並看到黃色拒答卡與短片連結。</p></aside>
-    <p><b>自己做一次與交件：</b>交至少 2 筆具體《修改工單》、修改前後手機截圖對照與外組 30 秒盲測紀錄。</p>
-    <p><b>卡住時：</b>切記不要只寫「版面不好看」，要寫「哪個畫面＋哪裡卡住＋希望改成怎樣」，AI 工程師才會一次修對。</p>
-    <nav><a href="../#week-14">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w15">
-    <small>第 15 週</small>
-    <h2>幫作品辦身分證與免費開張：README、Commit 與 Pages 上線</h2>
-    <div class="badges">
-      <span class="badge badge-teacher">教師筆電示範 GitHub 與 Pages 發布</span>
-      <span class="badge badge-phone">學員手機寫 README＋掃碼實測公開網址</span>
-    </div>
-    <p>工具：手機瀏覽器（教師筆電示範 <a href="https://github.com/">GitHub</a> 與 <a href="https://docs.github.com/en/pages/quickstart">GitHub Pages</a>）</p>
-    <ol>
-      <li>先看教師筆電投影講解 Repository（專案檔案櫃）、README（說明書）、Commit（附原因的遊戲存檔點）與公開權限的資安檢查。</li>
-      <li>用手機複製下方 README 草稿範本，填寫小組指南的用途、操作步驟、來源清單、最後更新日期與 AI 協作揭露（含修改與退貨摘要），提交給教師同步上傳至 GitHub 並開啟 Pages 公開網址。</li>
-      <li>用手機瀏覽器實開線上 GitHub Pages 網址與專案的 Commits 歷史紀錄頁，逐一點擊站內按鈕、原文連結與短片確認無死連結，截圖完成上線驗收。</li>
-    </ol>
-    <div class="template-box">
-      <strong>一鍵複製｜專案 README 說明書範本</strong>
-      <pre id="tpl-w15"># [填小組校園指南名稱]
-- 目標讀者與解決問題：
-- 手機互動網址（GitHub Pages）：
-- 資料來源（發布單位／公告名稱／日期／網址）：
-- 60–90 秒短片與配樂授權說明：
-- AI 協作揭露（使用工具＋至少 1 筆修改與 1 筆退貨拒絕 AI 理由）：
-- 最近更新日期與交接驗證方式：</pre>
-      <button type="button" class="copy-btn" data-copy="tpl-w15">複製 README 範本</button>
-    </div>
-    <aside><b>完成範例</b><p>手機掃 QR Code 順利開啟線上互動指南，點「來源 B」與短片皆正常，且 README 完整交代了去識別化與 AI 取捨紀錄。</p></aside>
-    <p><b>自己做一次與交件：</b>交線上公開網址（QR Code）、完整 README 與手機實開檢核截圖。</p>
-    <p><b>卡住時：</b>若現場網路暫時連不上外部 Pages 或內容不宜公開，改以課堂核可之離線預覽截圖與 README 文本交件。</p>
-    <nav><a href="../#week-15">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w16">
-    <small>第 16 週</small>
-    <h2>公告突然更新了（C.txt）！用 PR 同儕審閱改版不翻車</h2>
-    <div class="badges">
-      <span class="badge badge-teacher">教師筆電開 Branch／PR 呼叫 Antigravity 改版</span>
-      <span class="badge badge-phone">學員手機拆 C.txt＋審 Diff 留言＋外組重測</span>
-    </div>
-    <p>工具：手機瀏覽器檢視 GitHub PR ＋ <a href="https://notebooklm.google.com/">NotebookLM</a></p>
-    <ol>
-      <li>先請外組用手機掃你們的<strong>舊版 QR Code</strong> 回答「3/10 17:15 能否入場」，截圖保留舊答案。<strong>現在才打開模擬更新公告 <code>C.txt</code></strong>！</li>
-      <li>圈出 <code>C.txt</code> 改動的時間（停止入場由 17:00 改為 17:20，清場仍為 17:30），用手機送出《公告改版工單》，並標記「網頁哪裡要改」與「第 12 週短片哪幾秒的字幕已過期」。</li>
-      <li>教師於筆電開新分支（Branch）呼叫 Antigravity 改版並發起 Pull Request（修改提案）；學員用手機開啟 PR 頁面看紅綠差異（Diff），核對原文無誤後留言同意合併，再請外組掃碼重測新版答案並記錄交接待辦。</li>
-    </ol>
-    <aside><b>完成範例</b><p>依模擬公告 C 第 2 段，停止入場改為 17:20，17:15 變成「尚可新入場」；17:30 清場照舊。README 註記「短片第 0:24 字幕待重錄更新」。</p></aside>
-    <p><b>自己做一次與交件：</b>交改版前後手機對照截圖、PR 審閱留言截圖與維運交接紀錄。</p>
-    <p><b>卡住時：</b>若新版測出來答案跟舊版一樣，檢查是不是還留著來源 B 的舊時間，或把「清場」誤當「停止入場」。</p>
-    <nav><a href="../#week-16">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
-
-  <section id="w17">
-    <small>第 17 週｜期末前總整理</small>
-    <h2>打包個人 AI 作品集，用無痕手機彩排一分鐘發表</h2>
-    <div class="badges">
-      <span class="badge badge-teacher">教師整合個人作品集入口頁</span>
-      <span class="badge badge-phone">學員手機無痕總檢＋1 分鐘證據彩排</span>
-    </div>
-    <p>工具：手機無痕瀏覽器＋全學期成果清單</p>
-    <ol>
-      <li>用手機整理本學期個人精選代表作清單（查核指令卡、生圖破綻抓包、紅隊拒答截圖、字幕短片、互動指南工單、PR 審閱紀錄），提交《個人作品集摘要》由教師示範整合為個人作品集入口。</li>
-      <li>用手機開啟<strong>未登入的無痕瀏覽器</strong>，從頭到尾掃碼操作小組互動網頁、播放短片、點開來源連結與檢查零機敏資訊，修掉最後死連結。</li>
-      <li>組內進行 1 分鐘限時彩排：每人拿著手機畫面講清楚「我修改或退貨了哪個 AI 判斷、原文證據在哪一段、同學怎麼測試過關」。</li>
-    </ol>
-    <aside><b>完成範例（1 分鐘個人說明）</b><p>「我負責第 16 週公告改版，依來源 C 第 2 段把停止入場從 17:00 改成 17:20，並退貨了 AI 自己多加的延長清場說法；外組用 17:15 掃碼重測已正確顯示可入場。」</p></aside>
-    <p><b>自己做一次與交件：</b>交期末候選版無痕檢查表、個人作品集摘要與 1 分鐘個人貢獻稿；未解決項目寫入待辦。</p>
-    <p><b>卡住時：</b>若影片雲端連結在無痕手機打不開，立刻檢查分享權限是否設為「知道連結的使用者可檢視」，或改備份可離線播放的 MP4。</p>
-    <nav><a href="../#week-17">三小時教案</a><a href="#top">回週次</a></nav>
-  </section>
+</head><body>
+<header><div class="wrap nav-row">
+  <a class="back-link" href="../">← 回到課程首頁</a>
+  <div class="sub-links"><a href="../downloads/">教材下載中心</a><a href="../course-map/">課程地圖</a><a href="../class-demos/">延伸案例</a></div>
+</div></header>
+<main class="wrap">
+  <h1>學生手機實作手冊（18 週）</h1>
+  <p class="intro">本手冊與課程首頁 18 週完全同步，專為手機單欄閱讀設計，直接滑動即可查看每週實作步驟與提示詞。</p>
+  
+    <article class="dl-card" id="w01">
+      <div class="dl-head"><span class="wk-badge">第 01 週</span><h3>AI 推薦的網紅餐廳真的好吃嗎？</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>AI 可以幫我們做什麼？如何開啟手機 Gemini 查旅遊資訊、AI 為什麼會答錯，以及哪些私人資料不能交給 AI。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>用手機請 Gemini 推薦濟州島餐廳，再用 Google Maps 查核營業時間、評價與交通；結果可以是「正確」、「錯誤」或「尚無法確認」。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>每組問到的餐廳答案都不同，大家應該相信哪一個？分享各自查證的心得。</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>一張美食推薦及查證卡。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>請推薦 3 間韓國濟州島市區適合大一學生的特色餐廳，列出招牌菜、大概價位（標明為參考）、公休日與附近地標。如果不確定最新營業狀態，請直接告訴我需要再查證。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W01_AI與旅遊資訊查證.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w01">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w02">
+      <div class="dl-head"><span class="wk-badge">第 02 週</span><h3>讓 AI 幫我規劃濟州島四天三夜</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>對比「隨便問」與「講清楚人數、預算、風格、雨天備案」的差別，教師另以 AI Studio 示範雙指令對照。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>各組選一種旅遊風格（小資、網美、美食、親子、豪華、雨天），用手機完成四天三夜行程。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>比較不同組別的提示詞與行程順暢度，看看哪一組最想直接出發。</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>一份四日旅遊行程表（平時抽檢①）。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>我們是 4 位大學生，預算每人約 NT$18,500（教學模擬），要規劃韓國濟州島四天三夜自由行，主題是【請填入：小資省錢／美食探索／雨天備案】。請按天數列出上午、下午、晚上行程、交通方式與一個雨天替代點，不確定的門票價格請標示「待查」。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W02_濟州島四日遊.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w02">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w03">
+      <div class="dl-head"><span class="wk-badge">第 03 週</span><h3>AI 形象照、Q 版公仔與韓文菜單</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>示範用 Google Lens 拍懂韓文菜單，以及寫出好看圖片提示詞的秘訣；使用授權圖或示範人物，不要求上傳本人照片。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>從「AI 專業形象照、AI Q 版公仔、AI 商品圖片、韓文菜單辨識」四選一，用手機完成一件作品。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>互相欣賞作品，順便當偵探檢查有沒有多餘手指或怪字，討論商用時要注意的事。</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>一張 AI 圖片或外語菜單分析作品（平時抽檢②）。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>請幫我設計一張 3D 盲盒盒玩風格的 Q 版大學生旅遊公仔：手拿咖啡與相機、穿著休閒外套、柔和棚拍光影、背景乾淨暖白色、不要出現任何中文字或亂碼。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W03_AI形象照與公仔.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w03">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w04">
+      <div class="dl-head"><span class="wk-badge">第 04 週</span><h3>建立自己的旅遊 AI 知識庫</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>教師示範 Gemini Deep Research 蒐集旅遊情報，以及如何在 NotebookLM 建立專屬筆記本。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>用手機下載本週模擬旅遊資料，匯入 NotebookLM 建立個人旅遊知識庫並提問找原文。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>組內互相出題考對方的知識庫，看看 AI 是否能乖乖只看指定資料回答。</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>一份附原文出處的旅遊知識筆記。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>請只根據我匯入的濟州島旅遊資料，整理出「機場到市區交通方式」與「必備注意事項」各 3 點，並在每點後面附上來源段落編號；資料沒寫的請直接回答「資料未說明」。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W04_旅遊AI知識庫.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w04">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w05">
+      <div class="dl-head"><span class="wk-badge">第 05 週</span><h3>AI 說這張機票最便宜，真的嗎？</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>對比單看低價票與加上行李、交通、退改條款後的總花費，並介紹延伸示範影片《NotebookLM 引文查核》。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>用手機將模擬機票條款匯入 NotebookLM，點回引用原文核對總價，也可延伸比較網購、訂房取消條件。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>分享自己或親友遇過的「看起來最便宜、結帳變最貴」消費經驗。</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>一張消費比較表（平時抽檢③）。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>我需要來回 20 公斤託運行李。請根據匯入的機票 A 與機票 B 模擬條款，分別算出含行李後的總價、列出退改票限制並附上原文引用；未提及的費用請標註「待查」。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W05_機票比價與引文查核.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w05">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w06">
+      <div class="dl-head"><span class="wk-badge">第 06 週</span><h3>四個人旅行，怎麼分帳最公平？</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>示範請 Gemini 寫 Google Sheets 分帳公式，以及用 Google Maps 快速切換雨天室內景點。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>用手機下載分帳模擬表或直接請 Gemini 算帳，完成四人旅行分帳與一個雨天備案。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>討論「有人不喝酒、有人多買伴手禮」時怎麼拆帳最不傷感情。</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>一份旅遊預算及分帳表（平時抽檢④）。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>我們 4 人去濟州島，阿明代墊租車 NT$8,400、小芸代墊民宿 NT$19,200、大偉代墊餐費 NT$6,400（皆為教學模擬）。請幫我算出每人應分攤多少、誰該轉多少錢給誰，並給我一個可貼進 Google Sheets 的簡單公式。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W06_四人旅遊分帳與雨天備案.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w06">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w07">
+      <div class="dl-head"><span class="wk-badge">第 07 週</span><h3>用 AI 賺第一筆錢：接案報價與成本試算</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>介紹大學生常見 AI 接案（餐廳海報、咖啡店短影音、民宿介紹、商品照），示範用互動報價計算器拆解時薪。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>用手機操作頁面上的「AI 接案報價試算」，並請 Gemini 產出一份模擬接案報價單（不要求實際接單）。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>實算完實際時薪 300 元後，討論這個案子值不值得接？怎麼跟客戶談修改上限？</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>一張模擬接案報價單。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>有間咖啡店想委託我製作一支 60 秒宣傳短片，請幫我寫一份給客戶看的一頁白話報價單，包含：交付項目、製作期程、含 2 次免費小修改（超過每次加收 NT$500）、素材授權說明，以上為教學模擬。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W07_AI接案報價與成本.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w07">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w08">
+      <div class="dl-head"><span class="wk-badge">第 08 週</span><h3>換你當旅遊規劃師：澳門四日遊</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>示範如何把前七週學到的行程、查核、預算與圖片整合成一頁澳門企劃，並說明下週期中考形式。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>3–5 人小組分工（每人只負責一塊，不須全包），用手機完成澳門四日遊提案，並做輕鬆的期中模擬。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>各組用手機展示澳門提案，互相點出最吸引人與最容易踩雷的地方。</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>一份澳門旅遊提案。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>我們小組要提案「澳門四天三夜自由行」，請幫我列出大三巴、官也街與路氹區的順路排法，並標出可以善用免費飯店接駁車的段落，所有價格請標明為教學模擬。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W08_澳門四日遊提案與期中演練.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w08">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w09">
+      <div class="dl-head"><span class="wk-badge">第 09 週</span><h3>期中考｜旅遊與消費查核手機實作（佔 25%）</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>說明測驗規則、評分規準與離線／替代試題機制（正式考題現場公布，不置於公開網站）。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>以手機獨立完成初判、來源查核、未知拒答與重點改寫；若遇帳號或額度異常，可改作等值替代試題，不影響成績。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>繳交前自我檢查：每個結論是否都有原文根據？是否寫下自己的判斷理由？</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>期中個人實作成果（佔學期成績 25%）。</p>
+      
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W09_期中考準備與評分說明.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w09">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w10">
+      <div class="dl-head"><span class="wk-badge">第 10 週</span><h3>拍出我的第一支 AI 旅行短片</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>教師以筆電示範故事發想、Google Flow 圖片轉影片與 Google Vids 時間軸（付費／電腦功能由教師示範）。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>學生用手機請 Gemini 寫出 60 秒短影音腳本與簡單分鏡，並計時試讀旁白。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>互相聽彼此的開頭 3 秒，投票選出最讓人想繼續看下去的腳本。</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>一份 60 秒短影音分鏡。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>請幫我寫一支 60 秒「澳門四天三夜」直式短影音腳本，分成 4 幕（每幕 15 秒），列出畫面描述、字幕短句與旁白，開頭 3 秒要有吸睛亮點。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W10_AI旅行短片分鏡.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w10">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w11">
+      <div class="dl-head"><span class="wk-badge">第 11 週</span><h3>幫咖啡店或民宿做一支 Reels</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>示範手機開啟「勿擾模式」防漏私訊、素材排序、上大字幕與短影音節奏。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>使用教師授權素材或合法自拍片段，用手機免費剪輯工具（內建剪輯或 CapCut）完成 30–45 秒有字幕短片。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>關掉聲音做「靜音盲測」，看看同桌能不能光看字幕就看懂賣點。</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>一支有字幕的短影音（平時抽檢⑤）。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>請幫一間校園附近的手沖咖啡店寫 5 句適合放在 30 秒 Reels 畫面上的大字字幕（每句不超過 12 個字），語氣輕鬆自然。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W11_手機Reels字幕剪輯.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w11">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w12">
+      <div class="dl-head"><span class="wk-badge">第 12 週</span><h3>我的第一首 AI 原創配樂</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>教師示範 Flow Music 風格、情緒、速度、樂器與授權條款判讀（不宣稱 AI 音樂必然無版權，亦不仿製受保護歌曲）。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>用手機撰寫音樂提示詞，並使用教師提供之合法示範曲庫比較「純旁白／輕快／放鬆」三個版本。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>分組討論哪種配樂最適合旅遊、咖啡店或商品宣傳，並寫下選擇理由與授權備註。</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>完成短片配樂選擇與商用授權說明。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>請幫我寫 2 組給 AI 音樂工具的英文提示詞，用途是「海邊旅行 Vlog 背景配樂」，需求：輕快溫暖、95 BPM、木吉他與輕爵士鼓、純音樂無人聲、不要蓋過旁白。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W12_AI原創配樂與商用授權判讀.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w12">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w13">
+      <div class="dl-head"><span class="wk-badge">第 13 週</span><h3>不用寫程式，也能做手機小工具</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>教師以筆電示範如何把白話需求交給 AI Studio／Gemini 產出互動手機工具，不要求學生寫程式或設定 API。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>用手機說清楚「我想做什麼、誰會用、輸入什麼、得到什麼結果」，並掃碼測試教師產出的工具初版。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>組內輪流試按對方的手機小工具，找出最實用與最容易按錯的地方。</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>一份工具需求說明及手機測試結果。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>我想做一個手機單頁小工具給大學生用：【請填入：旅行分帳／匯率換算／飲料訂購統計】。使用者需要輸入哪些欄位？按下去後要顯示什麼結果？請先幫我整理成 4 點白話需求說明。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W13_免寫程式做手機小工具.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w13">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w14">
+      <div class="dl-head"><span class="wk-badge">第 14 週</span><h3>讓我的作品更漂亮、更好用</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>教師示範如何用「現象＋位置＋預期改法」請 AI 快速優化海報構圖與手機按鈕間距。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>分組交換作品用手機實際操作，記下 2 個具體改善點並完成修改前後比較。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>從「第一次看到的客戶」角度分享：哪一個改動讓作品瞬間變專業？</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>作品改善前後比較（平時抽檢⑥）。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>請幫我檢查這張餐廳海報／手機工具的初版：字體會不會太小？重點價格一眼看得到嗎？請給我 3 個具體、立刻能改的優化建議。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W14_作品美化與手機盲測.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w14">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w15">
+      <div class="dl-head"><span class="wk-badge">第 15 週</span><h3>讓別人掃碼看到我的作品</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>教師以筆電示範 GitHub Pages 發布、版本保存與 Google Drive 分享權限設定。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>學生用手機撰寫作品說明、掃描 QR Code 開啟連結、測試按鈕與影片並確認權限（不須操作 Git 指令）。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>交換掃碼檢查：在未登入無痕視窗下，連結都能順利打開嗎？有沒有外洩個資？</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>一個可開啟的作品連結或可分享作品檔案。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>請幫我寫一段 150 字以內的作品介紹（README），說明這份作品幫誰解決什麼問題、資料來源與素材授權提醒，語氣親切好懂。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W15_作品上線與QRCode分享.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w15">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w16">
+      <div class="dl-head"><span class="wk-badge">第 16 週</span><h3>客戶突然改需求怎麼辦？</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>示範商業接案常見的臨時異動情境（景點關閉、價格調整、重剪），以及保留修改前後版本的重要性。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>分組扮演客戶與接案者，用手機寫出修改確認訊息、更新作品並留下修改前後紀錄。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>哪些修改應該免費幫忙？哪些情況應該禮貌提出追加報價？</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>一份作品修改紀錄。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>客戶原本已確認海報定稿，現在臨時要把優惠日期延後一週並多加一張商品圖。請幫我寫一段禮貌、專業的 LINE 回覆訊息，確認修改內容並溫和說明是否需要追加費用。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W16_客戶改需求與版本紀錄.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w16">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w17">
+      <div class="dl-head"><span class="wk-badge">第 17 週</span><h3>AI 幫我準備求職與個人作品集</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>示範把課堂作業轉成求職履歷、面試問答與社群個人品牌貼文的技巧。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>用手機整理一頁個人作品集摘要，並計時彩排 1 分鐘介紹（幫了誰、查了什麼、改了哪裡）。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>組內輪流當面試官，給彼此的 1 分鐘介紹一個具體加分建議。</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>個人作品集摘要及一分鐘介紹。</p>
+      <p style="background:var(--bg);padding:10px 12px;border-radius:8px;font-size:0.88rem;user-select:all;"><strong>提示詞：</strong>我是一位大一學生，這學期用 AI 完成了【填入作品：濟州島旅遊手冊／咖啡店短影音／餐廳海報】。請幫我寫出 3 條可以放進履歷的具體成果亮點，以及一段 1 分鐘口頭介紹稿。</p>
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W17_求職履歷與個人作品集.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w17">前往下載中心</a></p>
+    </article>
+    <article class="dl-card" id="w18">
+      <div class="dl-head"><span class="wk-badge">第 18 週</span><h3>期末 AI 作品發表（小組 30%＋個人 15%）</h3></div>
+      <p style="margin:0 0 6px;"><strong>第一節（看示範）：</strong>說明發表順序、手機展示方式與評分規準；不要求高深程式技術，也不以付費工具評分。</p>
+      <p style="margin:0 0 6px;"><strong>第二節（動手做）：</strong>各組用手機展示作品（可選濟州島／澳門手冊、咖啡店／民宿企劃、商品行銷、手機小工具或個人品牌），並接受外組體驗。</p>
+      <p style="margin:0 0 6px;"><strong>第三節（討論分享）：</strong>簡單說明：為什麼想做、解決什麼問題、AI 在哪裡需要修正、自己做了哪些判斷、未來怎麼用。</p>
+      <p style="margin:0 0 8px;color:var(--accent-dark);"><strong>今日成果：</strong>期末小組作品（30%）與個人說明（15%）。</p>
+      
+      <p style="margin:8px 0 0;font-size:0.9rem;"><a href="../downloads/files/W18_期末AI作品發表說明.pdf" target="_blank" rel="noopener">下載本週講義 PDF</a> · <a href="../downloads/#dl-w18">前往下載中心</a></p>
+    </article>
 </main>
-
-<footer>
-  <nav>
-    <a href="#top">回手冊頂端</a>
-    <a href="../">回課程首頁</a>
-    <a href="../course-map/">回 18 週課程地圖</a>
-  </nav>
-</footer>
-
-<script>
-  for (const btn of document.querySelectorAll('button.copy-btn')) {
-    btn.addEventListener('click', async () => {
-      const target = document.getElementById(btn.dataset.copy);
-      if (!target) return;
-      const text = target.textContent.trim();
-      const orig = btn.textContent;
-      try {
-        await navigator.clipboard.writeText(text);
-        btn.textContent = '已複製！直接到 App 貼上';
-      } catch {
-        const range = document.createRange();
-        range.selectNodeContents(target);
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(range);
-        btn.textContent = '已全選文字，請長按複製';
-      }
-      setTimeout(() => { btn.textContent = orig; }, 2200);
-    });
-  }
-</script>
-</body>
-</html>
+<footer><div class="wrap">明新科技大學 · 人工智慧概論與應用（115-2_must）</div></footer>
+</body></html>
